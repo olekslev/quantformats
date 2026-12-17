@@ -3,7 +3,8 @@
 
 Uses the public Hugging Face API (no token needed). For each format it runs one
 query (a library/tag filter or a name search), pages through all results and sums
-`downloads` (last 30 days) and `downloadsAllTime`.
+`downloads` (last 30 days) and `downloadsAllTime`, and ranks uploaders
+(the part of the repo id before the slash) by downloads.
 Usage: python3 scripts/hf_stats.py > stats.json
 """
 import json, re, sys, time, urllib.request, urllib.parse
@@ -50,6 +51,7 @@ def count(kind, value):
     url = API + "?" + urllib.parse.urlencode(params)
     repos = dl30 = dlall = 0
     top = []
+    authors = {}  # author -> [repos, downloads_30d]
     while url:
         data, link = fetch(url)
         for m in data:
@@ -58,11 +60,17 @@ def count(kind, value):
             dl30 += d
             dlall += m.get("downloadsAllTime") or 0
             top.append((d, m["id"]))
+            a = authors.setdefault(m["id"].split("/")[0], [0, 0])
+            a[0] += 1
+            a[1] += d
         top = sorted(top, reverse=True)[:3]
         mt = re.search(r'<([^>]+)>;\s*rel="next"', link)
         url = mt.group(1) if mt else None
     return {"repos": repos, "downloads_30d": dl30, "downloads_all_time": dlall,
-            "top": [i for _, i in top]}
+            "top": [i for _, i in top],
+            "authors_total": len(authors),
+            "top_creators": [{"author": k, "repos": v[0], "downloads_30d": v[1]}
+                             for k, v in sorted(authors.items(), key=lambda x: -x[1][1])[:5]]}
 
 out = {}
 for name, (kind, value) in QUERIES.items():
