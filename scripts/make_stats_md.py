@@ -24,6 +24,11 @@ INFO = {
     "Strata": ("Niko1221 (Strata app)", "Strata"),
 }
 
+PAGES = {"GGUF": "gguf", "MLX": "mlx", "GPTQ": "gptq", "AWQ": "awq", "bitsandbytes (NF4/8-bit)": "bnb-nf4",
+         "compressed-tensors": "compressed-tensors", "FP8": "fp8", "NVFP4": "nvfp4", "MXFP4": "mxfp4",
+         "INT8 W8A8": "int8-w8a8", "EXL3": "exl3", "EXLR8": "exlr8", "FITQ": "fitq", "Basalt / STQ": "basalt-stq",
+         "GSQ-RCO": "gsq-rco", "Ternary": "ternary-bonsai", "Strata": "strata"}
+
 f = sorted(glob.glob("data/hf-stats-*.json"))[-1]
 d = json.load(open(f))
 rows = sorted(d["formats"].items(), key=lambda x: -x[1]["downloads_30d"])
@@ -34,21 +39,24 @@ def short(n):
             return f"{n/div:.1f}{unit}"
     return str(n)
 
-L = [f"# Hugging Face statistics per format\n",
-     f"Counted on {d['date']} with [`scripts/hf_stats.py`](scripts/hf_stats.py); this page is built by "
-     f"[`scripts/make_stats_md.py`](scripts/make_stats_md.py) (raw data: [`{f}`]({f})).\n",
-     "## Repos and downloads\n", "Sorted by downloads in the last 30 days.\n",
-     "| Format | Model repos | Uploaders | Downloads (30 days) | Downloads (all time) | Most downloaded repo |",
-     "|---|---:|---:|---:|---:|---|"]
-for k, v in rows:
-    L.append(f"| {k} | {v['repos']:,} | {v['authors_total']:,} | {v['downloads_30d']:,} | "
-             f"{v['downloads_all_time']:,} | {v['top'][0] if v['top'] else ''} |")
+def combined_table(prefix=""):
+    t = ["| Format | Made by | Engines that run it | Model repos | Downloads (30 days) | Downloads (all time) |",
+         "|---|---|---|---:|---:|---:|"]
+    for k, v in rows:
+        a, e = INFO.get(k, ("", ""))
+        name = f"[{k}]({prefix}formats/{PAGES[k]}.md)" if k in PAGES else k
+        t.append(f"| {name} | {a} | {e} | {v['repos']:,} | {short(v['downloads_30d'])} | {short(v['downloads_all_time'])} |")
+    return t
 
-L += ["\n## Who made the format, and which engines run it\n",
-      "| Format | Format made by | Engines that run it |", "|---|---|---|"]
-for k, _ in rows:
-    a, e = INFO.get(k, ("", ""))
-    L.append(f"| {k} | {a} | {e} |")
+L = [f"# Hugging Face statistics per format\n",
+     f"Counted on {d['date']} with [`scripts/hf_stats.py`](scripts/hf_stats.py); this page and the table in "
+     f"[README.md](README.md) are built by [`scripts/make_stats_md.py`](scripts/make_stats_md.py) "
+     f"(raw data: [`{f}`]({f})).\n",
+     "## Downloads, makers and engines\n", "Sorted by downloads in the last 30 days.\n"]
+L += combined_table()
+L += ["\n## Uploaders\n", "| Format | Uploaders | Most downloaded repo |", "|---|---:|---|"]
+for k, v in rows:
+    L.append(f"| {k} | {v['authors_total']:,} | {v['top'][0] if v['top'] else ''} |")
 
 L += ["\n## Top uploaders per format\n",
       "Uploader = the Hugging Face account in front of the slash. Ranked by downloads in the last 30 days; "
@@ -74,3 +82,13 @@ python3 scripts/hf_stats.py > data/hf-stats-$(date +%F).json && python3 scripts/
 ```
 """)
 open("STATS.md", "w").write("\n".join(L))
+
+# README: replace the block between the markers with the same table
+BEGIN, END = "<!-- stats:begin -->", "<!-- stats:end -->"
+r = open("README.md").read()
+block = "\n".join([BEGIN, "",
+    f"Model repos and downloads on Hugging Face, counted on {d['date']}. Sorted by downloads in the last 30 days. "
+    "Rows overlap and downloads are not users; details, uploaders and caveats in [STATS.md](STATS.md).", ""]
+    + combined_table() + ["", END])
+r = r[:r.index(BEGIN)] + block + r[r.index(END) + len(END):]
+open("README.md", "w").write(r)

@@ -1,54 +1,54 @@
 # Hugging Face statistics per format
 
-Counted on 2026-12-17 with [`scripts/hf_stats.py`](scripts/hf_stats.py); this page is built by [`scripts/make_stats_md.py`](scripts/make_stats_md.py) (raw data: [`data/hf-stats-2026-12-17.json`](data/hf-stats-2026-12-17.json)).
+Counted on 2026-12-17 with [`scripts/hf_stats.py`](scripts/hf_stats.py); this page and the table in [README.md](README.md) are built by [`scripts/make_stats_md.py`](scripts/make_stats_md.py) (raw data: [`data/hf-stats-2026-12-17.json`](data/hf-stats-2026-12-17.json)).
 
-## Repos and downloads
+## Downloads, makers and engines
 
 Sorted by downloads in the last 30 days.
 
-| Format | Model repos | Uploaders | Downloads (30 days) | Downloads (all time) | Most downloaded repo |
-|---|---:|---:|---:|---:|---|
-| GGUF | 236,446 | 42,181 | 738,322,336 | 3,852,571,856 | unsloth/Qwen4-35B-A3B-GGUF |
-| MLX | 33,354 | 5,341 | 56,939,285 | 541,160,770 | mlx-community/parakeet-tdt-0.6b-v3 |
-| GSQ-RCO | 505 | 266 | 34,801,348 | 74,820,514 | ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF |
-| NVFP4 | 5,945 | 1,938 | 34,230,707 | 341,690,213 | nvidia/Qwen3.6-35B-A3B-NVFP4 |
-| FP8 | 6,877 | 2,510 | 32,348,603 | 517,488,451 | Qwen/Qwen3.8-27B-FP8 |
-| compressed-tensors | 12,203 | 2,936 | 26,469,704 | 455,685,101 | unsloth/Qwen3.8-27B-NVFP4 |
-| Basalt / STQ | 377 | 190 | 21,831,103 | 25,473,277 | jesdga/Qwen3.8-Flash-Next-Basalt |
-| AWQ | 8,612 | 1,635 | 15,293,937 | 405,812,216 | Qwen/Qwen3-14B-AWQ |
-| Ternary | 766 | 345 | 11,107,584 | 32,401,150 | prism-ml/Ternary-Bonsai-2-9B-gguf |
-| Strata | 291 | 186 | 8,535,510 | 12,278,397 | strata-engine/Qwen4-35B-A3B-Strata |
-| GPTQ | 9,392 | 1,943 | 6,015,154 | 153,378,993 | sfumato-ai/MiniMax-H3-INT4 |
-| bitsandbytes (NF4/8-bit) | 43,280 | 8,858 | 3,798,323 | 158,381,955 | unsloth/mistral-7b-v0.3-bnb-4bit |
-| EXLR8 | 48 | 8 | 2,634,945 | 4,775,449 | kindlingai/glm-5.3-exlr8-k2-k3-k4 |
-| MXFP4 | 2,060 | 485 | 1,282,032 | 18,445,212 | soyaakinohara/Qwen4-35B-A3B-Uncensored-ja-fixed-MXFP4-GGUF |
-| EXL3 | 3,150 | 552 | 403,485 | 1,378,700 | malaiwah/GLM-5.2-EXL3-FQ-segments |
-| INT8 W8A8 | 1,421 | 379 | 131,027 | 16,353,323 | RedHatAI/Mistral-Small-24B-Instruct-2501-quantized.w8a8 |
-| EXL2 | 9,119 | 443 | 111,030 | 1,628,919 | icefog72/IceWhiskeyRP-7b-8bpw-exl2 |
-| FITQ | 118 | 35 | 36,216 | 36,294 | IHaBiS/MiniMax-H3-FITQ |
+| Format | Made by | Engines that run it | Model repos | Downloads (30 days) | Downloads (all time) |
+|---|---|---|---:|---:|---:|
+| [GGUF](formats/gguf.md) | ggml / llama.cpp project | llama.cpp, Ollama, LM Studio, KoboldCpp, many apps | 236,446 | 738.3 M | 3.9 B |
+| [MLX](formats/mlx.md) | Apple | mlx-lm, LM Studio, Ollama (MLX backend) | 33,354 | 56.9 M | 541.2 M |
+| [GSQ-RCO](formats/gsq-rco.md) | IST Austria DASLab | llama.cpp and all GGUF engines | 505 | 34.8 M | 74.8 M |
+| [NVFP4](formats/nvfp4.md) | NVIDIA | TensorRT-LLM, vLLM, SGLang, Tortoise | 5,945 | 34.2 M | 341.7 M |
+| [FP8](formats/fp8.md) | NVIDIA / Arm / Intel (OCP standard) | vLLM, SGLang, TensorRT-LLM | 6,877 | 32.3 M | 517.5 M |
+| [compressed-tensors](formats/compressed-tensors.md) | Neural Magic / Red Hat (llm-compressor) | vLLM, SGLang, Transformers | 12,203 | 26.5 M | 455.7 M |
+| [Basalt / STQ](formats/basalt-stq.md) | jesdga (Basalt) | Basalt | 377 | 21.8 M | 25.5 M |
+| [AWQ](formats/awq.md) | MIT Han Lab | vLLM, SGLang, Transformers, TensorRT-LLM | 8,612 | 15.3 M | 405.8 M |
+| [Ternary](formats/ternary-bonsai.md) | PrismML (Bonsai) | PrismML llama.cpp fork; upstream llama.cpp (Q2_0 only) | 766 | 11.1 M | 32.4 M |
+| [Strata](formats/strata.md) | Niko1221 (Strata app) | Strata | 291 | 8.5 M | 12.3 M |
+| [GPTQ](formats/gptq.md) | research paper (IST Austria); GPTQModel | vLLM, SGLang, Transformers, ExLlama | 9,392 | 6.0 M | 153.4 M |
+| [bitsandbytes (NF4/8-bit)](formats/bnb-nf4.md) | Tim Dettmers / bitsandbytes | Transformers, PEFT, Unsloth | 43,280 | 3.8 M | 158.4 M |
+| [EXLR8](formats/exlr8.md) | Kindling AI | gr8 (DGX Spark) | 48 | 2.6 M | 4.8 M |
+| [MXFP4](formats/mxfp4.md) | Open Compute Project (AMD, Arm, Intel, Meta, Microsoft, NVIDIA, Qualcomm) | vLLM, SGLang, llama.cpp, MLX | 2,060 | 1.3 M | 18.4 M |
+| [EXL3](formats/exl3.md) | turboderp (ExLlamaV3) | ExLlamaV3, TabbyAPI | 3,150 | 403.5 k | 1.4 M |
+| [INT8 W8A8](formats/int8-w8a8.md) | SmoothQuant (MIT); llm-compressor | vLLM, TensorRT-LLM | 1,421 | 131.0 k | 16.4 M |
+| EXL2 | turboderp (ExLlamaV2) | ExLlamaV2, TabbyAPI | 9,119 | 111.0 k | 1.6 M |
+| [FITQ](formats/fitq.md) | Morrowmake | TensorFold | 118 | 36.2 k | 36.3 k |
 
-## Who made the format, and which engines run it
+## Uploaders
 
-| Format | Format made by | Engines that run it |
-|---|---|---|
-| GGUF | ggml / llama.cpp project | llama.cpp, Ollama, LM Studio, KoboldCpp, many apps |
-| MLX | Apple | mlx-lm, LM Studio, Ollama (MLX backend) |
-| GSQ-RCO | IST Austria DASLab | llama.cpp and all GGUF engines |
-| NVFP4 | NVIDIA | TensorRT-LLM, vLLM, SGLang, Tortoise |
-| FP8 | NVIDIA / Arm / Intel (OCP standard) | vLLM, SGLang, TensorRT-LLM |
-| compressed-tensors | Neural Magic / Red Hat (llm-compressor) | vLLM, SGLang, Transformers |
-| Basalt / STQ | jesdga (Basalt) | Basalt |
-| AWQ | MIT Han Lab | vLLM, SGLang, Transformers, TensorRT-LLM |
-| Ternary | PrismML (Bonsai) | PrismML llama.cpp fork; upstream llama.cpp (Q2_0 only) |
-| Strata | Niko1221 (Strata app) | Strata |
-| GPTQ | research paper (IST Austria); GPTQModel | vLLM, SGLang, Transformers, ExLlama |
-| bitsandbytes (NF4/8-bit) | Tim Dettmers / bitsandbytes | Transformers, PEFT, Unsloth |
-| EXLR8 | Kindling AI | gr8 (DGX Spark) |
-| MXFP4 | Open Compute Project (AMD, Arm, Intel, Meta, Microsoft, NVIDIA, Qualcomm) | vLLM, SGLang, llama.cpp, MLX |
-| EXL3 | turboderp (ExLlamaV3) | ExLlamaV3, TabbyAPI |
-| INT8 W8A8 | SmoothQuant (MIT); llm-compressor | vLLM, TensorRT-LLM |
-| EXL2 | turboderp (ExLlamaV2) | ExLlamaV2, TabbyAPI |
-| FITQ | Morrowmake | TensorFold |
+| Format | Uploaders | Most downloaded repo |
+|---|---:|---|
+| GGUF | 42,181 | unsloth/Qwen4-35B-A3B-GGUF |
+| MLX | 5,341 | mlx-community/parakeet-tdt-0.6b-v3 |
+| GSQ-RCO | 266 | ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF |
+| NVFP4 | 1,938 | nvidia/Qwen3.6-35B-A3B-NVFP4 |
+| FP8 | 2,510 | Qwen/Qwen3.8-27B-FP8 |
+| compressed-tensors | 2,936 | unsloth/Qwen3.8-27B-NVFP4 |
+| Basalt / STQ | 190 | jesdga/Qwen3.8-Flash-Next-Basalt |
+| AWQ | 1,635 | Qwen/Qwen3-14B-AWQ |
+| Ternary | 345 | prism-ml/Ternary-Bonsai-2-9B-gguf |
+| Strata | 186 | strata-engine/Qwen4-35B-A3B-Strata |
+| GPTQ | 1,943 | sfumato-ai/MiniMax-H3-INT4 |
+| bitsandbytes (NF4/8-bit) | 8,858 | unsloth/mistral-7b-v0.3-bnb-4bit |
+| EXLR8 | 8 | kindlingai/glm-5.3-exlr8-k2-k3-k4 |
+| MXFP4 | 485 | soyaakinohara/Qwen4-35B-A3B-Uncensored-ja-fixed-MXFP4-GGUF |
+| EXL3 | 552 | malaiwah/GLM-5.2-EXL3-FQ-segments |
+| INT8 W8A8 | 379 | RedHatAI/Mistral-Small-24B-Instruct-2501-quantized.w8a8 |
+| EXL2 | 443 | icefog72/IceWhiskeyRP-7b-8bpw-exl2 |
+| FITQ | 35 | IHaBiS/MiniMax-H3-FITQ |
 
 ## Top uploaders per format
 
