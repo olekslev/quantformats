@@ -45,6 +45,8 @@ def fetch(url):
             time.sleep(wait)
     raise RuntimeError(url)
 
+SEEN = {}  # repo id -> (downloads_30d, downloads_all_time): de-duplicated across formats
+
 def count(kind, value):
     params = [(kind, value), ("limit", "1000"),
               ("expand[]", "downloads"), ("expand[]", "downloadsAllTime")]
@@ -60,6 +62,7 @@ def count(kind, value):
             dl30 += d
             dlall += m.get("downloadsAllTime") or 0
             top.append((d, m["id"]))
+            SEEN[m["id"]] = (d, m.get("downloadsAllTime") or 0)
             a = authors.setdefault(m["id"].split("/")[0], [0, 0])
             a[0] += 1
             a[1] += d
@@ -77,4 +80,8 @@ for name, (kind, value) in QUERIES.items():
     print(f"{name} ...", file=sys.stderr)
     out[name] = count(kind, value)
     print(f"  {out[name]['repos']} repos", file=sys.stderr)
-print(json.dumps({"date": time.strftime("%Y-%m-%d"), "formats": out}, indent=1))
+total = {"repos_unique": len(SEEN),
+         "downloads_30d_unique": sum(a for a, _ in SEEN.values()),
+         "downloads_all_time_unique": sum(b for _, b in SEEN.values()),
+         "uploaders_unique": len({i.split("/")[0] for i in SEEN})}
+print(json.dumps({"date": time.strftime("%Y-%m-%d"), "total": total, "formats": out}, indent=1))

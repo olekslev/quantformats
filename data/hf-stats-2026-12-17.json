@@ -1,26 +1,32 @@
 {
  "date": "2026-12-17",
+ "total": {
+  "repos_unique": 361204,
+  "downloads_30d_unique": 908192095,
+  "downloads_all_time_unique": 6184056349,
+  "uploaders_unique": 58771
+ },
  "formats": {
   "GGUF": {
-   "repos": 236446,
-   "downloads_30d": 738322336,
-   "downloads_all_time": 3852571856,
+   "repos": 236507,
+   "downloads_30d": 738997567,
+   "downloads_all_time": 3854210953,
    "top": [
     "unsloth/Qwen4-35B-A3B-GGUF",
     "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
     "audio-cpp/audio.cpp-gguf"
    ],
-   "authors_total": 42181,
+   "authors_total": 42215,
    "top_creators": [
     {
      "author": "unsloth",
      "repos": 401,
-     "downloads_30d": 128983636
+     "downloads_30d": 128991189
     },
     {
      "author": "mradermacher",
-     "repos": 75527,
-     "downloads_30d": 81913938
+     "repos": 75530,
+     "downloads_30d": 82087300
     },
     {
      "author": "AtomicChat",
@@ -30,7 +36,7 @@
     {
      "author": "bartowski",
      "repos": 2070,
-     "downloads_30d": 28213978
+     "downloads_30d": 28255428
     },
     {
      "author": "handy-computer",
@@ -40,25 +46,25 @@
    ]
   },
   "MLX": {
-   "repos": 33354,
-   "downloads_30d": 56939285,
-   "downloads_all_time": 541160770,
+   "repos": 33360,
+   "downloads_30d": 56926375,
+   "downloads_all_time": 541219862,
    "top": [
     "mlx-community/parakeet-tdt-0.6b-v3",
     "mlx-community/Qwen3.8-27B-4bit",
     "lmstudio-community/Qwen3.8-27B-MLX-4bit"
    ],
-   "authors_total": 5341,
+   "authors_total": 5343,
    "top_creators": [
     {
      "author": "lmstudio-community",
      "repos": 333,
-     "downloads_30d": 30313722
+     "downloads_30d": 30312408
     },
     {
      "author": "mlx-community",
-     "repos": 5693,
-     "downloads_30d": 12540815
+     "repos": 5694,
+     "downloads_30d": 12531122
     },
     {
      "author": "ornith-ai",
@@ -78,9 +84,9 @@
    ]
   },
   "GPTQ": {
-   "repos": 9392,
-   "downloads_30d": 6015154,
-   "downloads_all_time": 153378993,
+   "repos": 9393,
+   "downloads_30d": 6009716,
+   "downloads_all_time": 153406149,
    "top": [
     "sfumato-ai/MiniMax-H3-INT4",
     "Maximilian228/Qwen3.8-Flash-Next-NVFP4-GPTQ-Strata",
@@ -101,7 +107,7 @@
     {
      "author": "Qwen",
      "repos": 74,
-     "downloads_30d": 1017915
+     "downloads_30d": 1012396
     },
     {
      "author": "sandpies",
@@ -117,8 +123,8 @@
   },
   "AWQ": {
    "repos": 8612,
-   "downloads_30d": 15293937,
-   "downloads_all_time": 405812216,
+   "downloads_30d": 15263741,
+   "downloads_all_time": 405999112,
    "top": [
     "Qwen/Qwen3-14B-AWQ",
     "Qwen/Qwen2.5-7B-Instruct-AWQ",
@@ -129,7 +135,7 @@
     {
      "author": "Qwen",
      "repos": 40,
-     "downloads_30d": 7916009
+     "downloads_30d": 7886143
     },
     {
      "author": "QuantTrio",
@@ -139,7 +145,7 @@
     {
      "author": "hugging-quants",
      "repos": 5,
-     "downloads_30d": 984465
+     "downloads_30d": 987940
     },
     {
      "author": "gaunernst",
@@ -149,25 +155,25 @@
     {
      "author": "casperhansen",
      "repos": 37,
-     "downloads_30d": 880162
+     "downloads_30d": 880546
     }
    ]
   },
   "bitsandbytes (NF4/8-bit)": {
-   "repos": 43280,
-   "downloads_30d": 3798323,
-   "downloads_all_time": 158381955,
+   "repos": 43282,
+   "downloads_30d": 3798564,
+   "downloads_all_time": 158424295,
    "top": [
     "unsloth/mistral-7b-v0.3-bnb-4bit",
     "unsloth/Qwen3-8B-unsloth-bnb-4bit",
     "unsloth/Qwen3-14B-unsloth-bnb-4bit"
    ],
-   "authors_total": 8858,
+   "authors_total": 8860,
    "top_creators": [
     {
      "author": "unsloth",
      "repos": 430,
-     "downloads_30d": 2879077
+     "downloads_30d": 2878353
     },
     {
      "author": "farbodtavakkoli",
@@ -177,7 +183,7 @@
     {
      "author": "openbmb",
      "repos": 6,
-     "downloads_30d": 109507
+     "downloads_30d": 109473
     },
     {
      "author": "mradermacher",
@@ -187,20 +193,20 @@
     {
      "author": "RichardErkhov",
      "repos": 7289,
-     "downloads_30d": 63702
+     "downloads_30d": 63874
     }
    ]
   },
   "compressed-tensors": {
-   "repos": 12203,
-   "downloads_30d": 26469704,
-   "downloads_all_time": 455685101,
+   "repos": 12206,
+   "downloads_30d": 26455086,
+   "downloads_all_time": 455699663,
    "top": [
     "unsloth/Qwen3.8-27B-NVFP4",
     "unsloth/Qwen3.6-27B-NVFP4",
     "nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2"
    ],
-   "authors_total": 2936,
+   "authors_total": 2937,
    "top_creators": [
     {
      "author": "cyankiwi",
@@ -215,7 +221,7 @@
     {
      "author": "RedHatAI",
      "repos": 459,
-     "downloads_30d": 4689018
+     "downloads_30d": 4674426
     },
     {
      "author": "ornith-ai",
@@ -231,14 +237,14 @@
   },
   "FP8": {
    "repos": 6877,
-   "downloads_30d": 32348603,
-   "downloads_all_time": 517488451,
+   "downloads_30d": 32351020,
+   "downloads_all_time": 517528513,
    "top": [
     "Qwen/Qwen3.8-27B-FP8",
     "Qwen/Qwen3.6-35B-A3B-FP8",
     "Qwen/Qwen3-4B-Instruct-2507-FP8"
    ],
-   "authors_total": 2510,
+   "authors_total": 2509,
    "top_creators": [
     {
      "author": "Qwen",
@@ -248,7 +254,7 @@
     {
      "author": "RedHatAI",
      "repos": 208,
-     "downloads_30d": 2793446
+     "downloads_30d": 2779140
     },
     {
      "author": "unsloth",
@@ -263,20 +269,20 @@
     {
      "author": "Kijai",
      "repos": 3,
-     "downloads_30d": 1717244
+     "downloads_30d": 1716440
     }
    ]
   },
   "NVFP4": {
    "repos": 5945,
-   "downloads_30d": 34230707,
-   "downloads_all_time": 341690213,
+   "downloads_30d": 34230678,
+   "downloads_all_time": 341690184,
    "top": [
     "nvidia/Qwen3.6-35B-A3B-NVFP4",
     "cdiamond/Qwen3.8-27B-iMatrix-NVFP4-MTP-GGUF",
     "unsloth/Qwen3.8-27B-NVFP4"
    ],
-   "authors_total": 1938,
+   "authors_total": 1939,
    "top_creators": [
     {
      "author": "nvidia",
@@ -306,7 +312,7 @@
    ]
   },
   "MXFP4": {
-   "repos": 2060,
+   "repos": 2062,
    "downloads_30d": 1282032,
    "downloads_all_time": 18445212,
    "top": [
@@ -345,8 +351,8 @@
   },
   "INT8 W8A8": {
    "repos": 1421,
-   "downloads_30d": 131027,
-   "downloads_all_time": 16353323,
+   "downloads_30d": 130644,
+   "downloads_all_time": 16354058,
    "top": [
     "RedHatAI/Mistral-Small-24B-Instruct-2501-quantized.w8a8",
     "RedHatAI/Qwen2.5-VL-7B-Instruct-quantized.w8a8",
@@ -357,7 +363,7 @@
     {
      "author": "RedHatAI",
      "repos": 91,
-     "downloads_30d": 72761
+     "downloads_30d": 72403
     },
     {
      "author": "JoaoZaokk",
@@ -372,7 +378,7 @@
     {
      "author": "nm-testing",
      "repos": 52,
-     "downloads_30d": 5760
+     "downloads_30d": 5701
     },
     {
      "author": "amd",
@@ -383,8 +389,8 @@
   },
   "EXL2": {
    "repos": 9119,
-   "downloads_30d": 111030,
-   "downloads_all_time": 1628919,
+   "downloads_30d": 110779,
+   "downloads_all_time": 1630201,
    "top": [
     "icefog72/IceWhiskeyRP-7b-8bpw-exl2",
     "PrunaAI/LoneStriker-DeepSeek-R1-Distill-Llama-70B-8.0bpw-h8-exl2-GGUF-smashed",
@@ -395,32 +401,32 @@
     {
      "author": "LoneStriker",
      "repos": 3103,
-     "downloads_30d": 48358
+     "downloads_30d": 48197
     },
     {
      "author": "Zoyd",
      "repos": 694,
-     "downloads_30d": 8526
+     "downloads_30d": 8505
     },
     {
      "author": "Dracones",
      "repos": 300,
-     "downloads_30d": 3903
+     "downloads_30d": 3931
     },
     {
      "author": "Kooten",
      "repos": 176,
-     "downloads_30d": 2443
+     "downloads_30d": 2440
     },
     {
      "author": "blockblockblock",
      "repos": 170,
-     "downloads_30d": 2335
+     "downloads_30d": 2282
     }
    ]
   },
   "EXL3": {
-   "repos": 3150,
+   "repos": 3156,
    "downloads_30d": 403485,
    "downloads_all_time": 1378700,
    "top": [
@@ -428,7 +434,7 @@
     "bertholomus/DeepSeek-V4.1-Flash-1017-EXL3-2.5bpw",
     "Mia-AiLab/GLM-5.3-Flash-EXL3-4bpw-TensorFold-Ablit"
    ],
-   "authors_total": 552,
+   "authors_total": 553,
    "top_creators": [
     {
      "author": "Mia-AiLab",
@@ -496,7 +502,7 @@
    ]
   },
   "FITQ": {
-   "repos": 118,
+   "repos": 119,
    "downloads_30d": 36216,
    "downloads_all_time": 36294,
    "top": [
@@ -534,7 +540,7 @@
    ]
   },
   "Basalt / STQ": {
-   "repos": 377,
+   "repos": 378,
    "downloads_30d": 21831103,
    "downloads_all_time": 25473277,
    "top": [
@@ -542,7 +548,7 @@
     "jesdga/Qwen4-35B-A3B-Basalt",
     "SC117/Qwen4-35B-A3B-abliterated-Basalt"
    ],
-   "authors_total": 190,
+   "authors_total": 191,
    "top_creators": [
     {
      "author": "jesdga",
@@ -572,15 +578,15 @@
    ]
   },
   "GSQ-RCO": {
-   "repos": 505,
-   "downloads_30d": 34801348,
-   "downloads_all_time": 74820514,
+   "repos": 509,
+   "downloads_30d": 34801350,
+   "downloads_all_time": 74820524,
    "top": [
     "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
     "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
     "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF"
    ],
-   "authors_total": 266,
+   "authors_total": 268,
    "top_creators": [
     {
      "author": "ISTA-DASLab",
@@ -610,9 +616,9 @@
    ]
   },
   "Ternary": {
-   "repos": 766,
-   "downloads_30d": 11107584,
-   "downloads_all_time": 32401150,
+   "repos": 767,
+   "downloads_30d": 11107630,
+   "downloads_all_time": 32401219,
    "top": [
     "prism-ml/Ternary-Bonsai-2-9B-gguf",
     "prism-ml/Ternary-Bonsai-2-2B-gguf",
