@@ -10,7 +10,7 @@ Usage: python3 scripts/hf_stats.py > stats.json
 import json, re, sys, time, urllib.request, urllib.parse
 
 API = "https://huggingface.co/api/models"
-# format -> (kind, value); kind "filter" = HF tag/library, "search" = text in repo name
+# format -> (kind, value[, exclude regex]); kind "filter" = HF tag/library, "search" = text in repo name
 QUERIES = {
     "GGUF": ("filter", "gguf"),
     "MLX": ("filter", "mlx"),
@@ -30,6 +30,30 @@ QUERIES = {
     "GSQ-RCO": ("search", "gsq"),
     "Ternary": ("search", "ternary"),
     "Strata": ("filter", "strata"),
+    "AutoRound": ("filter", "auto-round"),
+    "ROCmFPX": ("search", "rocmfpx"),
+    "Quark": ("search", "quark"),
+    "BitNet": ("search", "bitnet", r"tiny-random"),
+    "HQQ": ("filter", "hqq"),
+    "AQLM": ("filter", "aqlm"),
+    "QuIP#": ("search", "quip", r"quipu"),
+    "TFQ": ("search", "tfq"),
+    "VPTQ": ("filter", "vptq"),
+}
+# runtime / export formats: models for one runtime or device, often but not always quantized.
+# Counted separately and NOT included in the totals.
+RUNTIME = {
+    "ONNX": ("filter", "onnx"),
+    "OpenVINO": ("filter", "openvino"),
+    "Core ML": ("filter", "coreml"),
+    "TFLite": ("filter", "tflite"),
+    "LiteRT-LM": ("filter", "litert-lm"),
+    "ExecuTorch": ("filter", "executorch"),
+    "CTranslate2": ("filter", "ctranslate2"),
+    "TensorRT": ("filter", "tensorrt"),
+    "MLC LLM": ("filter", "mlc-llm"),
+    "Qualcomm QNN": ("search", "qnn"),
+    "RKLLM (Rockchip)": ("search", "rkllm"),
 }
 
 def fetch(url):
@@ -47,7 +71,7 @@ def fetch(url):
 
 SEEN = {}  # repo id -> (downloads_30d, downloads_all_time): de-duplicated across formats
 
-def count(kind, value):
+def count(kind, value, exclude=None, track=True):
     params = [(kind, value), ("limit", "1000"),
               ("expand[]", "downloads"), ("expand[]", "downloadsAllTime")]
     url = API + "?" + urllib.parse.urlencode(params)
@@ -57,12 +81,15 @@ def count(kind, value):
     while url:
         data, link = fetch(url)
         for m in data:
+            if exclude and re.search(exclude, m["id"], re.I):
+                continue
             repos += 1
             d = m.get("downloads") or 0
             dl30 += d
             dlall += m.get("downloadsAllTime") or 0
             top.append((d, m["id"]))
-            SEEN[m["id"]] = (d, m.get("downloadsAllTime") or 0)
+            if track:
+                SEEN[m["id"]] = (d, m.get("downloadsAllTime") or 0)
             a = authors.setdefault(m["id"].split("/")[0], [0, 0])
             a[0] += 1
             a[1] += d
@@ -76,12 +103,16 @@ def count(kind, value):
                              for k, v in sorted(authors.items(), key=lambda x: -x[1][1])[:5]]}
 
 out = {}
-for name, (kind, value) in QUERIES.items():
+for name, q in QUERIES.items():
     print(f"{name} ...", file=sys.stderr)
-    out[name] = count(kind, value)
+    out[name] = count(*q)
     print(f"  {out[name]['repos']} repos", file=sys.stderr)
+runtime = {}
+for name, q in RUNTIME.items():
+    print(f"{name} (runtime) ...", file=sys.stderr)
+    runtime[name] = count(*q, track=False)
 total = {"repos_unique": len(SEEN),
          "downloads_30d_unique": sum(a for a, _ in SEEN.values()),
          "downloads_all_time_unique": sum(b for _, b in SEEN.values()),
          "uploaders_unique": len({i.split("/")[0] for i in SEEN})}
-print(json.dumps({"date": time.strftime("%Y-%m-%d"), "total": total, "formats": out}, indent=1))
+print(json.dumps({"date": time.strftime("%Y-%m-%d"), "total": total, "formats": out, "runtime": runtime}, indent=1))

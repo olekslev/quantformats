@@ -1,22 +1,22 @@
 {
  "date": "2026-12-17",
  "total": {
-  "repos_unique": 361204,
-  "downloads_30d_unique": 908192095,
-  "downloads_all_time_unique": 6184056349,
-  "uploaders_unique": 58771
+  "repos_unique": 363322,
+  "downloads_30d_unique": 909272296,
+  "downloads_all_time_unique": 6203173203,
+  "uploaders_unique": 59012
  },
  "formats": {
   "GGUF": {
-   "repos": 236507,
-   "downloads_30d": 738997567,
-   "downloads_all_time": 3854210953,
+   "repos": 236508,
+   "downloads_30d": 739009692,
+   "downloads_all_time": 3854221955,
    "top": [
     "unsloth/Qwen4-35B-A3B-GGUF",
     "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
     "audio-cpp/audio.cpp-gguf"
    ],
-   "authors_total": 42215,
+   "authors_total": 42216,
    "top_creators": [
     {
      "author": "unsloth",
@@ -26,7 +26,7 @@
     {
      "author": "mradermacher",
      "repos": 75530,
-     "downloads_30d": 82087300
+     "downloads_30d": 82088140
     },
     {
      "author": "AtomicChat",
@@ -36,7 +36,7 @@
     {
      "author": "bartowski",
      "repos": 2070,
-     "downloads_30d": 28255428
+     "downloads_30d": 28257248
     },
     {
      "author": "handy-computer",
@@ -47,8 +47,8 @@
   },
   "MLX": {
    "repos": 33360,
-   "downloads_30d": 56926375,
-   "downloads_all_time": 541219862,
+   "downloads_30d": 56927202,
+   "downloads_all_time": 541220689,
    "top": [
     "mlx-community/parakeet-tdt-0.6b-v3",
     "mlx-community/Qwen3.8-27B-4bit",
@@ -64,7 +64,7 @@
     {
      "author": "mlx-community",
      "repos": 5694,
-     "downloads_30d": 12531122
+     "downloads_30d": 12531944
     },
     {
      "author": "ornith-ai",
@@ -85,8 +85,8 @@
   },
   "GPTQ": {
    "repos": 9393,
-   "downloads_30d": 6009716,
-   "downloads_all_time": 153406149,
+   "downloads_30d": 6010477,
+   "downloads_all_time": 153406910,
    "top": [
     "sfumato-ai/MiniMax-H3-INT4",
     "Maximilian228/Qwen3.8-Flash-Next-NVFP4-GPTQ-Strata",
@@ -107,7 +107,7 @@
     {
      "author": "Qwen",
      "repos": 74,
-     "downloads_30d": 1012396
+     "downloads_30d": 1013156
     },
     {
      "author": "sandpies",
@@ -123,8 +123,8 @@
   },
   "AWQ": {
    "repos": 8612,
-   "downloads_30d": 15263741,
-   "downloads_all_time": 405999112,
+   "downloads_30d": 15270136,
+   "downloads_all_time": 406005507,
    "top": [
     "Qwen/Qwen3-14B-AWQ",
     "Qwen/Qwen2.5-7B-Instruct-AWQ",
@@ -135,7 +135,7 @@
     {
      "author": "Qwen",
      "repos": 40,
-     "downloads_30d": 7886143
+     "downloads_30d": 7892536
     },
     {
      "author": "QuantTrio",
@@ -161,8 +161,8 @@
   },
   "bitsandbytes (NF4/8-bit)": {
    "repos": 43282,
-   "downloads_30d": 3798564,
-   "downloads_all_time": 158424295,
+   "downloads_30d": 3799104,
+   "downloads_all_time": 158424835,
    "top": [
     "unsloth/mistral-7b-v0.3-bnb-4bit",
     "unsloth/Qwen3-8B-unsloth-bnb-4bit",
@@ -173,7 +173,7 @@
     {
      "author": "unsloth",
      "repos": 430,
-     "downloads_30d": 2878353
+     "downloads_30d": 2878893
     },
     {
      "author": "farbodtavakkoli",
@@ -237,8 +237,8 @@
   },
   "FP8": {
    "repos": 6877,
-   "downloads_30d": 32351020,
-   "downloads_all_time": 517528513,
+   "downloads_30d": 32351138,
+   "downloads_all_time": 517528631,
    "top": [
     "Qwen/Qwen3.8-27B-FP8",
     "Qwen/Qwen3.6-35B-A3B-FP8",
@@ -254,7 +254,7 @@
     {
      "author": "RedHatAI",
      "repos": 208,
-     "downloads_30d": 2779140
+     "downloads_30d": 2779176
     },
     {
      "author": "unsloth",
@@ -351,8 +351,8 @@
   },
   "INT8 W8A8": {
    "repos": 1421,
-   "downloads_30d": 130644,
-   "downloads_all_time": 16354058,
+   "downloads_30d": 130648,
+   "downloads_all_time": 16354062,
    "top": [
     "RedHatAI/Mistral-Small-24B-Instruct-2501-quantized.w8a8",
     "RedHatAI/Qwen2.5-VL-7B-Instruct-quantized.w8a8",
@@ -363,7 +363,7 @@
     {
      "author": "RedHatAI",
      "repos": 91,
-     "downloads_30d": 72403
+     "downloads_30d": 72407
     },
     {
      "author": "JoaoZaokk",
@@ -502,9 +502,9 @@
    ]
   },
   "FITQ": {
-   "repos": 119,
-   "downloads_30d": 36216,
-   "downloads_all_time": 36294,
+   "repos": 118,
+   "downloads_30d": 36178,
+   "downloads_all_time": 36256,
    "top": [
     "IHaBiS/MiniMax-H3-FITQ",
     "aktor-lab/Qwen4-35B-A3B-FITQ-4.00bpw",
@@ -688,6 +688,768 @@
      "author": "Abiray",
      "repos": 2,
      "downloads_30d": 449716
+    }
+   ]
+  },
+  "AutoRound": {
+   "repos": 1997,
+   "downloads_30d": 1098071,
+   "downloads_all_time": 18327447,
+   "top": [
+    "Lorbus/Qwen3.6-27B-int4-AutoRound",
+    "Intel/Qwen3.5-9B-int4-AutoRound",
+    "Intel/Qwen3.8-Flash-Next-W4A16-AutoRound"
+   ],
+   "authors_total": 250,
+   "top_creators": [
+    {
+     "author": "Intel",
+     "repos": 55,
+     "downloads_30d": 478558
+    },
+    {
+     "author": "Lorbus",
+     "repos": 2,
+     "downloads_30d": 228010
+    },
+    {
+     "author": "LeaderboardModel1",
+     "repos": 162,
+     "downloads_30d": 139114
+    },
+    {
+     "author": "intel-ai",
+     "repos": 117,
+     "downloads_30d": 120940
+    },
+    {
+     "author": "gratex",
+     "repos": 5,
+     "downloads_30d": 16434
+    }
+   ]
+  },
+  "ROCmFPX": {
+   "repos": 164,
+   "downloads_30d": 276442,
+   "downloads_all_time": 634677,
+   "top": [
+    "ArtomYuan/Qwen3.8-Flash-Next-ROCmFPX",
+    "Harsha001/Hy4-flash-ROCmFPX",
+    "Harsha001/Qwen4-35B-A3B-Uncensored-ROCmFPX"
+   ],
+   "authors_total": 32,
+   "top_creators": [
+    {
+     "author": "Harsha001",
+     "repos": 44,
+     "downloads_30d": 139060
+    },
+    {
+     "author": "ArtomYuan",
+     "repos": 6,
+     "downloads_30d": 75504
+    },
+    {
+     "author": "rcmorano",
+     "repos": 32,
+     "downloads_30d": 23859
+    },
+    {
+     "author": "kingjones777",
+     "repos": 33,
+     "downloads_30d": 9745
+    },
+    {
+     "author": "dymoo",
+     "repos": 1,
+     "downloads_30d": 6250
+    }
+   ]
+  },
+  "Quark": {
+   "repos": 284,
+   "downloads_30d": 197199,
+   "downloads_all_time": 1765856,
+   "top": [
+    "amd/MiniMax-M3.1-Flash-Quark-MXFP4",
+    "amd/Qwen3.8-Flash-Next-Quark-MXFP4",
+    "amd/Mistral-Large-4-1T-A52B-Quark-MXFP4"
+   ],
+   "authors_total": 92,
+   "top_creators": [
+    {
+     "author": "amd",
+     "repos": 38,
+     "downloads_30d": 156476
+    },
+    {
+     "author": "amd-quark",
+     "repos": 30,
+     "downloads_30d": 10955
+    },
+    {
+     "author": "neutronai-code",
+     "repos": 19,
+     "downloads_30d": 5548
+    },
+    {
+     "author": "empero-ai",
+     "repos": 12,
+     "downloads_30d": 5314
+    },
+    {
+     "author": "FirstPrinciplesLabs",
+     "repos": 2,
+     "downloads_30d": 5210
+    }
+   ]
+  },
+  "BitNet": {
+   "repos": 463,
+   "downloads_30d": 162507,
+   "downloads_all_time": 1991907,
+   "top": [
+    "microsoft/VibeVoice-ASR-BitNet",
+    "microsoft/bitnet-b1.58-2B-4T-gguf",
+    "microsoft/bitnet-b1.58-2B-4T"
+   ],
+   "authors_total": 210,
+   "top_creators": [
+    {
+     "author": "microsoft",
+     "repos": 6,
+     "downloads_30d": 116219
+    },
+    {
+     "author": "mradermacher",
+     "repos": 26,
+     "downloads_30d": 10301
+    },
+    {
+     "author": "RichardErkhov",
+     "repos": 21,
+     "downloads_30d": 4643
+    },
+    {
+     "author": "dark-harold",
+     "repos": 11,
+     "downloads_30d": 3652
+    },
+    {
+     "author": "1bitLLM",
+     "repos": 3,
+     "downloads_30d": 3277
+    }
+   ]
+  },
+  "HQQ": {
+   "repos": 309,
+   "downloads_30d": 105713,
+   "downloads_all_time": 817693,
+   "top": [
+    "taobao-mnn/Qwen3-4B-MNN",
+    "taobao-mnn/DeepSeek-R1-0528-Qwen3-8B-MNN",
+    "taobao-mnn/Qwen3.5-2B-MNN"
+   ],
+   "authors_total": 62,
+   "top_creators": [
+    {
+     "author": "taobao-mnn",
+     "repos": 60,
+     "downloads_30d": 101498
+    },
+    {
+     "author": "SocialLocalMobile",
+     "repos": 3,
+     "downloads_30d": 1186
+    },
+    {
+     "author": "elrashid",
+     "repos": 27,
+     "downloads_30d": 505
+    },
+    {
+     "author": "prism-ml",
+     "repos": 2,
+     "downloads_30d": 436
+    },
+    {
+     "author": "brunopio",
+     "repos": 90,
+     "downloads_30d": 428
+    }
+   ]
+  },
+  "AQLM": {
+   "repos": 150,
+   "downloads_30d": 5601,
+   "downloads_all_time": 346944,
+   "top": [
+    "TheStageAI/gemma-4-E2B-it",
+    "TheStageAI/gemma-4-E4B-it",
+    "ISTA-DASLab/Llama-2-7b-AQLM-2Bit-1x16-hf"
+   ],
+   "authors_total": 24,
+   "top_creators": [
+    {
+     "author": "ISTA-DASLab",
+     "repos": 47,
+     "downloads_30d": 1605
+    },
+    {
+     "author": "Devy1",
+     "repos": 44,
+     "downloads_30d": 1307
+    },
+    {
+     "author": "TheStageAI",
+     "repos": 4,
+     "downloads_30d": 883
+    },
+    {
+     "author": "TechxGenus",
+     "repos": 9,
+     "downloads_30d": 671
+    },
+    {
+     "author": "aquaman164",
+     "repos": 7,
+     "downloads_30d": 410
+    }
+   ]
+  },
+  "QuIP#": {
+   "repos": 91,
+   "downloads_30d": 3366,
+   "downloads_all_time": 493705,
+   "top": [
+    "nm-testing/Llama-3.2-1B-Instruct-quipv16-nvfp4",
+    "nm-testing/Llama-3.2-1B-Instruct-quip-w4a16",
+    "brain-lab/Llama-2-7b-QuIP-HARP-2Bit"
+   ],
+   "authors_total": 32,
+   "top_creators": [
+    {
+     "author": "nm-testing",
+     "repos": 7,
+     "downloads_30d": 2366
+    },
+    {
+     "author": "brain-lab",
+     "repos": 3,
+     "downloads_30d": 424
+    },
+    {
+     "author": "alirezamsh",
+     "repos": 1,
+     "downloads_30d": 158
+    },
+    {
+     "author": "Quipra",
+     "repos": 1,
+     "downloads_30d": 78
+    },
+    {
+     "author": "acl-srw-2024",
+     "repos": 21,
+     "downloads_30d": 63
+    }
+   ]
+  },
+  "TFQ": {
+   "repos": 57,
+   "downloads_30d": 8248,
+   "downloads_all_time": 8547,
+   "top": [
+    "TensorFold/Qwen4-35B-A3B-TFQ-4.60",
+    "TensorFold/Ergo-TFQ-3.00",
+    "aakaashj/GLM-5.3-Flash-Uncensored-Aakaash-TFQ3"
+   ],
+   "authors_total": 21,
+   "top_creators": [
+    {
+     "author": "TensorFold",
+     "repos": 23,
+     "downloads_30d": 4962
+    },
+    {
+     "author": "aakaashj",
+     "repos": 6,
+     "downloads_30d": 1203
+    },
+    {
+     "author": "doth4580",
+     "repos": 8,
+     "downloads_30d": 947
+    },
+    {
+     "author": "heliophage",
+     "repos": 1,
+     "downloads_30d": 465
+    },
+    {
+     "author": "bu7umaid",
+     "repos": 1,
+     "downloads_30d": 293
+    }
+   ]
+  },
+  "VPTQ": {
+   "repos": 96,
+   "downloads_30d": 1061,
+   "downloads_all_time": 32839,
+   "top": [
+    "VPTQ-community/Meta-Llama-3.1-8B-Instruct-v12-k65536-4096-woft",
+    "VPTQ-community/Qwen2.5-7B-Instruct-v8-k65536-256-woft",
+    "VPTQ-community/Meta-Llama-3.1-8B-Instruct-v8-k65536-256-woft"
+   ],
+   "authors_total": 6,
+   "top_creators": [
+    {
+     "author": "VPTQ-community",
+     "repos": 83,
+     "downloads_30d": 994
+    },
+    {
+     "author": "Tiberiw",
+     "repos": 9,
+     "downloads_30d": 39
+    },
+    {
+     "author": "alpindale",
+     "repos": 1,
+     "downloads_30d": 17
+    },
+    {
+     "author": "Locosdeamor",
+     "repos": 1,
+     "downloads_30d": 6
+    },
+    {
+     "author": "Jakubrd4",
+     "repos": 1,
+     "downloads_30d": 5
+    }
+   ]
+  }
+ },
+ "runtime": {
+  "ONNX": {
+   "repos": 72407,
+   "downloads_30d": 617805061,
+   "downloads_all_time": 22386191046,
+   "top": [
+    "sentence-transformers/all-MiniLM-L6-v2",
+    "cross-encoder/ms-marco-MiniLM-L6-v2",
+    "BAAI/bge-small-en-v1.5"
+   ],
+   "authors_total": 26707,
+   "top_creators": [
+    {
+     "author": "sentence-transformers",
+     "repos": 110,
+     "downloads_30d": 213568453
+    },
+    {
+     "author": "BAAI",
+     "repos": 8,
+     "downloads_30d": 101679547
+    },
+    {
+     "author": "cross-encoder",
+     "repos": 36,
+     "downloads_30d": 55956451
+    },
+    {
+     "author": "openai-community",
+     "repos": 3,
+     "downloads_30d": 31880503
+    },
+    {
+     "author": "intfloat",
+     "repos": 8,
+     "downloads_30d": 28927121
+    }
+   ]
+  },
+  "OpenVINO": {
+   "repos": 3736,
+   "downloads_30d": 304600465,
+   "downloads_all_time": 9741012839,
+   "top": [
+    "sentence-transformers/all-MiniLM-L6-v2",
+    "cross-encoder/ms-marco-MiniLM-L6-v2",
+    "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+   ],
+   "authors_total": 858,
+   "top_creators": [
+    {
+     "author": "sentence-transformers",
+     "repos": 106,
+     "downloads_30d": 212597465
+    },
+    {
+     "author": "cross-encoder",
+     "repos": 31,
+     "downloads_30d": 55340702
+    },
+    {
+     "author": "intfloat",
+     "repos": 6,
+     "downloads_30d": 27038012
+    },
+    {
+     "author": "thenlper",
+     "repos": 3,
+     "downloads_30d": 2436331
+    },
+    {
+     "author": "mixedbread-ai",
+     "repos": 2,
+     "downloads_30d": 1885800
+    }
+   ]
+  },
+  "Core ML": {
+   "repos": 3690,
+   "downloads_30d": 137298886,
+   "downloads_all_time": 4031039263,
+   "top": [
+    "argmaxinc/whisperkit-coreml",
+    "google-bert/bert-base-uncased",
+    "thenlper/gte-small"
+   ],
+   "authors_total": 1432,
+   "top_creators": [
+    {
+     "author": "argmaxinc",
+     "repos": 11,
+     "downloads_30d": 103772202
+    },
+    {
+     "author": "google-bert",
+     "repos": 1,
+     "downloads_30d": 27509610
+    },
+    {
+     "author": "thenlper",
+     "repos": 1,
+     "downloads_30d": 1983853
+    },
+    {
+     "author": "distilbert",
+     "repos": 2,
+     "downloads_30d": 1382924
+    },
+    {
+     "author": "jinaai",
+     "repos": 2,
+     "downloads_30d": 1265443
+    }
+   ]
+  },
+  "TFLite": {
+   "repos": 2885,
+   "downloads_30d": 34657329,
+   "downloads_all_time": 1312611952,
+   "top": [
+    "openai-community/gpt2",
+    "distilbert/distilgpt2",
+    "NN-Dataset/tflite"
+   ],
+   "authors_total": 1393,
+   "top_creators": [
+    {
+     "author": "openai-community",
+     "repos": 1,
+     "downloads_30d": 30450749
+    },
+    {
+     "author": "distilbert",
+     "repos": 2,
+     "downloads_30d": 1382924
+    },
+    {
+     "author": "litert-community",
+     "repos": 378,
+     "downloads_30d": 1100366
+    },
+    {
+     "author": "NN-Dataset",
+     "repos": 1,
+     "downloads_30d": 643716
+    },
+    {
+     "author": "monologg",
+     "repos": 3,
+     "downloads_30d": 166243
+    }
+   ]
+  },
+  "LiteRT-LM": {
+   "repos": 813,
+   "downloads_30d": 5236856,
+   "downloads_all_time": 21567843,
+   "top": [
+    "litert-community/gemma-4-E2B-it-litert-lm",
+    "litert-community/gemma-4-E4B-it-litert-lm",
+    "litert-community/embeddinggemma-2-text-270m-litert-lm"
+   ],
+   "authors_total": 359,
+   "top_creators": [
+    {
+     "author": "litert-community",
+     "repos": 196,
+     "downloads_30d": 5115205
+    },
+    {
+     "author": "mradermacher",
+     "repos": 8,
+     "downloads_30d": 14991
+    },
+    {
+     "author": "olekk",
+     "repos": 1,
+     "downloads_30d": 6309
+    },
+    {
+     "author": "geladons",
+     "repos": 12,
+     "downloads_30d": 5998
+    },
+    {
+     "author": "acc85",
+     "repos": 1,
+     "downloads_30d": 5145
+    }
+   ]
+  },
+  "ExecuTorch": {
+   "repos": 982,
+   "downloads_30d": 939118,
+   "downloads_all_time": 10279403,
+   "top": [
+    "software-mansion/LFM2.5-ExecuTorch",
+    "software-mansion/Kokoro-82M-ExecuTorch",
+    "software-mansion/whisper-tiny.en-ExecuTorch"
+   ],
+   "authors_total": 261,
+   "top_creators": [
+    {
+     "author": "software-mansion",
+     "repos": 83,
+     "downloads_30d": 820560
+    },
+    {
+     "author": "Arm",
+     "repos": 128,
+     "downloads_30d": 29294
+    },
+    {
+     "author": "experimentalmachines",
+     "repos": 22,
+     "downloads_30d": 17957
+    },
+    {
+     "author": "futo-org",
+     "repos": 8,
+     "downloads_30d": 9860
+    },
+    {
+     "author": "mlboydaisuke",
+     "repos": 90,
+     "downloads_30d": 8670
+    }
+   ]
+  },
+  "CTranslate2": {
+   "repos": 4141,
+   "downloads_30d": 28182321,
+   "downloads_all_time": 199474860,
+   "top": [
+    "Systran/faster-whisper-small",
+    "Systran/faster-whisper-base",
+    "Systran/faster-whisper-medium"
+   ],
+   "authors_total": 646,
+   "top_creators": [
+    {
+     "author": "Systran",
+     "repos": 15,
+     "downloads_30d": 27266366
+    },
+    {
+     "author": "deepdml",
+     "repos": 4,
+     "downloads_30d": 352263
+    },
+    {
+     "author": "nyralabs",
+     "repos": 4,
+     "downloads_30d": 164274
+    },
+    {
+     "author": "ivrit-ai",
+     "repos": 2,
+     "downloads_30d": 75132
+    },
+    {
+     "author": "KBLab",
+     "repos": 5,
+     "downloads_30d": 24884
+    }
+   ]
+  },
+  "TensorRT": {
+   "repos": 361,
+   "downloads_30d": 189191,
+   "downloads_all_time": 1859333,
+   "top": [
+    "rtr46/meiki.txt.recognition.v0",
+    "rtr46/meiki.text.detect.v0",
+    "nvidia/c-foundationstereo-s"
+   ],
+   "authors_total": 189,
+   "top_creators": [
+    {
+     "author": "rtr46",
+     "repos": 3,
+     "downloads_30d": 120385
+    },
+    {
+     "author": "AutowareFoundation",
+     "repos": 19,
+     "downloads_30d": 16979
+    },
+    {
+     "author": "nvidia",
+     "repos": 3,
+     "downloads_30d": 13835
+    },
+    {
+     "author": "pgodlews",
+     "repos": 5,
+     "downloads_30d": 7505
+    },
+    {
+     "author": "avaturn-live",
+     "repos": 1,
+     "downloads_30d": 3658
+    }
+   ]
+  },
+  "MLC LLM": {
+   "repos": 980,
+   "downloads_30d": 379060,
+   "downloads_all_time": 8966346,
+   "top": [
+    "mlc-ai/Qwen2.5-0.5B-Instruct-q4f16_1-MLC",
+    "mlc-ai/Qwen2.5-1.5B-Instruct-q4f16_1-MLC",
+    "mlc-ai/Qwen2.5-Coder-3B-Instruct-q4f16_1-MLC"
+   ],
+   "authors_total": 199,
+   "top_creators": [
+    {
+     "author": "mlc-ai",
+     "repos": 384,
+     "downloads_30d": 369037
+    },
+    {
+     "author": "ozhyhinas",
+     "repos": 1,
+     "downloads_30d": 1098
+    },
+    {
+     "author": "kobajin",
+     "repos": 1,
+     "downloads_30d": 706
+    },
+    {
+     "author": "huggingkot",
+     "repos": 46,
+     "downloads_30d": 631
+    },
+    {
+     "author": "HuggingFaceTB",
+     "repos": 3,
+     "downloads_30d": 587
+    }
+   ]
+  },
+  "Qualcomm QNN": {
+   "repos": 403,
+   "downloads_30d": 17920,
+   "downloads_all_time": 37563,
+   "top": [
+    "sebekblessing/moss-qnn-8elite-gen5",
+    "omko-ai/LFM2.5-8B-A1B-QNN",
+    "omko-ai/Inkling-2-Mini-QNN"
+   ],
+   "authors_total": 124,
+   "top_creators": [
+    {
+     "author": "anan19990108",
+     "repos": 59,
+     "downloads_30d": 6436
+    },
+    {
+     "author": "sebekblessing",
+     "repos": 20,
+     "downloads_30d": 4102
+    },
+    {
+     "author": "omko-ai",
+     "repos": 3,
+     "downloads_30d": 2265
+    },
+    {
+     "author": "PowerServe",
+     "repos": 20,
+     "downloads_30d": 1169
+    },
+    {
+     "author": "diarizeapp",
+     "repos": 18,
+     "downloads_30d": 668
+    }
+   ]
+  },
+  "RKLLM (Rockchip)": {
+   "repos": 227,
+   "downloads_30d": 26071,
+   "downloads_all_time": 171908,
+   "top": [
+    "HanzoHuang/Qwen3-1.7B-RKLLM",
+    "GatekeeperZA/Qwen3-VL-2B-Instruct-RKLLM-v1.2.3",
+    "HanzoHuang/gemma-4-E2B-it-RKLLM"
+   ],
+   "authors_total": 62,
+   "top_creators": [
+    {
+     "author": "HanzoHuang",
+     "repos": 23,
+     "downloads_30d": 15236
+    },
+    {
+     "author": "GatekeeperZA",
+     "repos": 13,
+     "downloads_30d": 4480
+    },
+    {
+     "author": "jamescallander",
+     "repos": 25,
+     "downloads_30d": 1642
+    },
+    {
+     "author": "happyme531",
+     "repos": 10,
+     "downloads_30d": 989
+    },
+    {
+     "author": "oliver0804",
+     "repos": 6,
+     "downloads_30d": 872
     }
    ]
   }

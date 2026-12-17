@@ -23,12 +23,36 @@ INFO = {
     "GSQ-RCO": ("IST Austria DASLab", "llama.cpp and all GGUF engines"),
     "Ternary": ("PrismML (Bonsai)", "PrismML llama.cpp fork; upstream llama.cpp (Q2_0 only)"),
     "Strata": ("Niko1221 (Strata app)", "Strata"),
+    "AutoRound": ("Intel", "Transformers, vLLM, SGLang, llama.cpp (GGUF export)"),
+    "ROCmFPX": ("HV3002 (llama.cpp fork)", "ROCmFPX fork, strix.cpp"),
+    "Quark": ("AMD", "vLLM, SGLang (ROCm)"),
+    "BitNet": ("Microsoft", "bitnet.cpp, llama.cpp, Transformers"),
+    "HQQ": ("Mobius Labs", "Transformers, torchao / gemlite"),
+    "AQLM": ("Yandex / IST Austria", "Transformers (aqlm)"),
+    "QuIP#": ("Cornell RelaxML", "reference code"),
+    "TFQ": ("TensorFold", "TensorFold"),
+    "VPTQ": ("Microsoft", "Transformers (vptq)"),
+}
+RUNTIME_INFO = {
+    "ONNX": ("Microsoft / Linux Foundation", "ONNX Runtime, Transformers.js", "everything"),
+    "OpenVINO": ("Intel", "OpenVINO, Optimum Intel", "Intel CPUs, GPUs, NPUs"),
+    "Core ML": ("Apple", "Core ML, WhisperKit", "iPhone, iPad, Mac"),
+    "TFLite": ("Google", "TensorFlow Lite", "phones, edge"),
+    "LiteRT-LM": ("Google", "LiteRT-LM", "Android, phones, edge"),
+    "ExecuTorch": ("Meta (PyTorch)", "ExecuTorch", "phones, edge"),
+    "CTranslate2": ("OpenNMT / Systran", "CTranslate2, faster-whisper", "CPU, NVIDIA"),
+    "TensorRT": ("NVIDIA", "TensorRT, TensorRT-LLM", "NVIDIA"),
+    "MLC LLM": ("MLC AI (CMU)", "MLC LLM, WebLLM", "phones, browsers (WebGPU), GPUs"),
+    "Qualcomm QNN": ("Qualcomm", "QNN / ONNX Runtime QNN", "Snapdragon NPUs"),
+    "RKLLM (Rockchip)": ("Rockchip", "RKLLM", "Rockchip NPUs (RK3588 …)"),
 }
 
 PAGES = {"GGUF": "gguf", "MLX": "mlx", "GPTQ": "gptq", "AWQ": "awq", "bitsandbytes (NF4/8-bit)": "bnb-nf4",
          "compressed-tensors": "compressed-tensors", "FP8": "fp8", "NVFP4": "nvfp4", "MXFP4": "mxfp4",
          "INT8 W8A8": "int8-w8a8", "EXL3": "exl3", "EXLR8": "exlr8", "FITQ": "fitq", "Basalt / STQ": "basalt-stq",
-         "GSQ-RCO": "gsq-rco", "Ternary": "ternary-bonsai", "Strata": "strata"}
+         "GSQ-RCO": "gsq-rco", "Ternary": "ternary-bonsai", "Strata": "strata",
+         "AutoRound": "autoround", "ROCmFPX": "rocmfpx", "Quark": "quark", "BitNet": "bitnet", "HQQ": "hqq",
+         "AQLM": "aqlm", "QuIP#": "quip-sharp", "TFQ": "tfq", "VPTQ": "vptq"}
 
 # quant types per format that are not measured (from each format's docs / pages)
 TYPES = {
@@ -46,6 +70,15 @@ TYPES = {
     "MXFP4": ["MXFP4", "MXFP6", "MXFP8"],
     "INT8 W8A8": ["W8A8", "W8A16"],
     "FITQ": ["2", "2.5", "3", "3.5", "4", "5", "6", "8 bpw"],
+    "AutoRound": ["2-bit", "3-bit", "4-bit", "8-bit", "mixed"],
+    "ROCmFPX": ["Q4_0_ROCMFP4_FAST", "Q4_0_ROCMFP4_FAST_COHERENT", "Q6_0_ROCMFPX", "Q6_0_ROCMFPX_AGENT", "Q8_0_ROCMFPX", "Q8_0_ROCMFPX_AGENT"],
+    "Quark": ["MXFP4", "MXFP6", "FP8", "INT8", "INT4 (W4A16 / W4A8)"],
+    "BitNet": ["I2_S", "TL1", "TL2", "TQ1_0", "TQ2_0"],
+    "HQQ": ["1–8 bit (4-bit and 2-bit most used)"],
+    "AQLM": ["1x16", "2x8", "1x8 codebook layouts (~1–3 bit)"],
+    "QuIP#": ["E8P 2-bit", "3-bit", "4-bit"],
+    "TFQ": ["2.00", "2.50", "3.00", "3.55", "4.05", "4.60 bpw (per release)"],
+    "VPTQ": ["~1–4 bit (vector length × codebook size, e.g. v8-k65536)"],
 }
 
 f = sorted(glob.glob("data/hf-stats-*.json"))[-1]
@@ -69,7 +102,11 @@ def combined_table(prefix=""):
 
 dl = {PAGES[k]: v["downloads_30d"] for k, v in rows if k in PAGES}
 
-B = [f"Model repos and downloads on Hugging Face, counted on {d['date']} with "
+T = d.get("total", {})
+B = [f"**{len(rows)} quant formats · {T.get('repos_unique', 0):,} model repos · {T.get('uploaders_unique', 0):,} uploaders · "
+     f"{short(T.get('downloads_30d_unique', 0))} downloads in 30 days · {short(T.get('downloads_all_time_unique', 0))} all time** "
+     "(each repo counted once).", "",
+     f"Model repos and downloads on Hugging Face, counted on {d['date']} with "
      f"[`scripts/hf_stats.py`](scripts/hf_stats.py) (raw data: [`{f}`]({f})). "
      "Sorted by downloads in the last 30 days.", ""]
 B += combined_table()
@@ -106,6 +143,15 @@ for k, v in rows:
     c = [f"{x['author']} ({x['repos']:,}, {short(x['downloads_30d'])})" for x in v["top_creators"][:3]]
     B.append(f"| {k} | {v['authors_total']:,} | " + " | ".join(c + [""] * (3 - len(c)))
              + f" | {v['top'][0] if v['top'] else ''} |")
+RT = d.get("runtime", {})
+if RT:
+    B += ["", "### Runtime formats (not counted above)", "",
+          "Files made for one runtime or device. Many of these models are quantized (INT4/INT8 …), many are not, "
+          "so they are not in the totals or the tables above.", "",
+          "| Runtime format | Made by | Runs in | Runs on | Model repos | Downloads (30 days) |", "|---|---|---|---|---:|---:|"]
+    for k, v in sorted(RT.items(), key=lambda x: -x[1]["downloads_30d"]):
+        a, r, h = RUNTIME_INFO.get(k, ("", "", ""))
+        B.append(f"| {k} | {a} | {r} | {h} | {v['repos']:,} | {short(v['downloads_30d'])} |")
 B += ["", "### How to read the numbers", "",
 "- **Downloads ≠ users.** Hugging Face counts download requests for a repo (one per `config.json`/weights fetch). Repeated downloads, CI and mirrors all count.",
 "- **The rows overlap.** GSQ-RCO, Ternary and many NVFP4/MXFP4 repos are also GGUF files; NVFP4 and FP8 repos are often stored as compressed-tensors. Don't add the rows up.",

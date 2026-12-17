@@ -22,20 +22,31 @@ See also: [popularity, makers, engines and uploaders](#popularity-makers-and-eng
 | bitsandbytes NF4 | ~4.1–4.5 | 4-bit "normal float" | fine-tuning (QLoRA) | [bnb-nf4](formats/bnb-nf4.md) |
 | EXLR8 | ~2.25–4 (K2/K3/K4 mix) | trellis (EXL3) → FP8, MoE | DGX Spark, FP8 GPUs | [exlr8](formats/exlr8.md) |
 | MXFP4 / MXFP6 / MXFP8 | ~4.25 / 6.25 / 8.25 | float, blocks of 32 (open standard) | Blackwell, new AMD | [mxfp4](formats/mxfp4.md) |
+| AutoRound | 2–8 (4-bit most used) | rounding method, exports GPTQ/AWQ/GGUF | NVIDIA, Intel, AMD | [autoround](formats/autoround.md) |
 | EXL3 | ~1–8 | trellis (QTIP) | NVIDIA consumer GPUs | [exl3](formats/exl3.md) |
+| ROCmFPX | 4 / 6 / 8 | GGUF types for AMD (llama.cpp fork) | AMD GPUs, Strix Halo | [rocmfpx](formats/rocmfpx.md) |
+| Quark | ~4.25 (MXFP4) – 8 | AMD toolkit: MXFP4/6, FP8, INT4/8 | AMD Instinct | [quark](formats/quark.md) |
+| BitNet b1.58 | ~1.58 | weights −1/0/+1, trained that way | CPUs, edge | [bitnet](formats/bitnet.md) |
 | INT8 (W8A8) | 8 | integer | Ampere and newer | [int8-w8a8](formats/int8-w8a8.md) |
+| HQQ | 1–8 | rounding without calibration data | NVIDIA, CPU | [hqq](formats/hqq.md) |
 | FITQ | 2–6 (+8) | trellis → INT8 | Ampere tested; others early | [fitq](formats/fitq.md) |
+| TFQ | ~2–4.6 (mixed per expert) | integer-only decode, mixed per expert (MoE) | Mac, NVIDIA, AMD (TensorFold only) | [tfq](formats/tfq.md) |
+| AQLM | ~1–3 | additive codebooks | NVIDIA | [aqlm](formats/aqlm.md) |
+| QuIP# | 2–4 | Hadamard + E8 lattice codebook | NVIDIA (research) | [quip-sharp](formats/quip-sharp.md) |
+| VPTQ | ~1–4 | vector codebooks | NVIDIA (research) | [vptq](formats/vptq.md) |
 | BF16 | 16 | baseline (no quantization) | everything | [bf16](formats/bf16.md) |
 
 ## Popularity, makers and engines
 
 <!-- stats:begin -->
 
+**27 quant formats · 363,322 model repos · 59,012 uploaders · 909.3 M downloads in 30 days · 6.2 B all time** (each repo counted once).
+
 Model repos and downloads on Hugging Face, counted on 2026-12-17 with [`scripts/hf_stats.py`](scripts/hf_stats.py) (raw data: [`data/hf-stats-2026-12-17.json`](data/hf-stats-2026-12-17.json)). Sorted by downloads in the last 30 days.
 
 | Format | Made by | Engines that run it | Model repos | Downloads (30 days) | Downloads (all time) |
 |---|---|---|---:|---:|---:|
-| [GGUF](formats/gguf.md) | ggml / llama.cpp project | llama.cpp, Ollama, LM Studio, KoboldCpp, many apps | 236,507 | 739.0 M | 3.9 B |
+| [GGUF](formats/gguf.md) | ggml / llama.cpp project | llama.cpp, Ollama, LM Studio, KoboldCpp, many apps | 236,508 | 739.0 M | 3.9 B |
 | [MLX](formats/mlx.md) | Apple | mlx-lm, LM Studio, Ollama (MLX backend), TensorFold | 33,360 | 56.9 M | 541.2 M |
 | [GSQ-RCO](formats/gsq-rco.md) | IST Austria DASLab | llama.cpp and all GGUF engines | 509 | 34.8 M | 74.8 M |
 | [NVFP4](formats/nvfp4.md) | NVIDIA | TensorRT-LLM, vLLM, SGLang, TensorFold | 5,945 | 34.2 M | 341.7 M |
@@ -49,10 +60,19 @@ Model repos and downloads on Hugging Face, counted on 2026-12-17 with [`scripts/
 | [bitsandbytes (NF4/8-bit)](formats/bnb-nf4.md) | Tim Dettmers / bitsandbytes | Transformers, PEFT, Unsloth | 43,282 | 3.8 M | 158.4 M |
 | [EXLR8](formats/exlr8.md) | Kindling AI | gr8 (DGX Spark), TensorFold | 48 | 2.6 M | 4.8 M |
 | [MXFP4](formats/mxfp4.md) | Open Compute Project (AMD, Arm, Intel, Meta, Microsoft, NVIDIA, Qualcomm) | vLLM, SGLang, llama.cpp, MLX, TensorFold | 2,062 | 1.3 M | 18.4 M |
+| [AutoRound](formats/autoround.md) | Intel | Transformers, vLLM, SGLang, llama.cpp (GGUF export) | 1,997 | 1.1 M | 18.3 M |
 | [EXL3](formats/exl3.md) | turboderp (ExLlamaV3) | ExLlamaV3, TabbyAPI, TensorFold | 3,156 | 403.5 k | 1.4 M |
+| [ROCmFPX](formats/rocmfpx.md) | HV3002 (llama.cpp fork) | ROCmFPX fork, strix.cpp | 164 | 276.4 k | 634.7 k |
+| [Quark](formats/quark.md) | AMD | vLLM, SGLang (ROCm) | 284 | 197.2 k | 1.8 M |
+| [BitNet](formats/bitnet.md) | Microsoft | bitnet.cpp, llama.cpp, Transformers | 463 | 162.5 k | 2.0 M |
 | [INT8 W8A8](formats/int8-w8a8.md) | SmoothQuant (MIT); llm-compressor | vLLM, TensorRT-LLM | 1,421 | 130.6 k | 16.4 M |
 | EXL2 | turboderp (ExLlamaV2) | ExLlamaV2, TabbyAPI | 9,119 | 110.8 k | 1.6 M |
-| [FITQ](formats/fitq.md) | Morrowmake | TensorFold | 119 | 36.2 k | 36.3 k |
+| [HQQ](formats/hqq.md) | Mobius Labs | Transformers, torchao / gemlite | 309 | 105.7 k | 817.7 k |
+| [FITQ](formats/fitq.md) | Morrowmake | TensorFold | 118 | 36.2 k | 36.3 k |
+| [TFQ](formats/tfq.md) | TensorFold | TensorFold | 57 | 8.2 k | 8.5 k |
+| [AQLM](formats/aqlm.md) | Yandex / IST Austria | Transformers (aqlm) | 150 | 5.6 k | 346.9 k |
+| [QuIP#](formats/quip-sharp.md) | Cornell RelaxML | reference code | 91 | 3.4 k | 493.7 k |
+| [VPTQ](formats/vptq.md) | Microsoft | Transformers (vptq) | 96 | 1.1 k | 32.8 k |
 
 ### Quant types per format
 
@@ -74,10 +94,19 @@ How many quant types (sizes / variants) each format has, most used first. For GG
 | bitsandbytes (NF4/8-bit) | 3 | NF4, FP4, INT8 (LLM.int8) |
 | EXLR8 | 4 | K2, K3, K4, manifests: home, down1, up1, bit225, bit243, bit260, bit325, bit338 |
 | MXFP4 | 3 | MXFP4, MXFP6, MXFP8 |
+| AutoRound | 5 | 2-bit, 3-bit, 4-bit, 8-bit, mixed |
 | EXL3 | 194 | 4 bpw (417), 6 bpw (207), 3 bpw (190), 8 bpw (147), 5 bpw (132), 4.5 bpw (100), 3.5 bpw (97), 2.5 bpw (58), 2 bpw (42), 2.9 bpw (37) … [+184 more](#all-exl3-types) |
+| ROCmFPX | 6 | Q4_0_ROCMFP4_FAST, Q4_0_ROCMFP4_FAST_COHERENT, Q6_0_ROCMFPX, Q6_0_ROCMFPX_AGENT, Q8_0_ROCMFPX, Q8_0_ROCMFPX_AGENT |
+| Quark | 5 | MXFP4, MXFP6, FP8, INT8, INT4 (W4A16 / W4A8) |
+| BitNet | 5 | I2_S, TL1, TL2, TQ1_0, TQ2_0 |
 | INT8 W8A8 | 2 | W8A8, W8A16 |
 | EXL2 | 114 | 4 bpw (1,149), 8 bpw (1,101), 6 bpw (1,055), 5 bpw (923), 3 bpw (779), 3.5 bpw (309), 6.5 bpw (248), 4.5 bpw (214), 4.65 bpw (212), 2.4 bpw (177) … [+104 more](#all-exl2-types) |
+| HQQ | 1 | 1–8 bit (4-bit and 2-bit most used) |
 | FITQ | 8 | 2, 2.5, 3, 3.5, 4, 5, 6, 8 bpw |
+| TFQ | 6 | 2.00, 2.50, 3.00, 3.55, 4.05, 4.60 bpw (per release) |
+| AQLM | 3 | 1x16, 2x8, 1x8 codebook layouts (~1–3 bit) |
+| QuIP# | 3 | E8P 2-bit, 3-bit, 4-bit |
+| VPTQ | 1 | ~1–4 bit (vector length × codebook size, e.g. v8-k65536) |
 
 GGUF file names also carry uploader-specific variants (e.g. Unsloth `_XL`, bartowski `_L`: same type, bigger embedding/output layers), so its count is higher than the ~30 types llama.cpp defines.
 
@@ -112,7 +141,7 @@ Uploader = the Hugging Face account in front of the slash. Top 3 ranked by downl
 
 | Format | Uploaders | 1st | 2nd | 3rd | Most downloaded repo |
 |---|---:|---|---|---|---|
-| GGUF | 42,215 | unsloth (401, 129.0 M) | mradermacher (75,530, 82.1 M) | AtomicChat (143, 28.8 M) | unsloth/Qwen4-35B-A3B-GGUF |
+| GGUF | 42,216 | unsloth (401, 129.0 M) | mradermacher (75,530, 82.1 M) | AtomicChat (143, 28.8 M) | unsloth/Qwen4-35B-A3B-GGUF |
 | MLX | 5,343 | lmstudio-community (333, 30.3 M) | mlx-community (5,694, 12.5 M) | ornith-ai (8, 2.7 M) | mlx-community/parakeet-tdt-0.6b-v3 |
 | GSQ-RCO | 268 | ISTA-DASLab (14, 18.3 M) | ukisai (4, 5.4 M) | SC117 (4, 4.4 M) | ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF |
 | NVFP4 | 1,939 | nvidia (98, 8.6 M) | unsloth (19, 5.0 M) | ornith-ai (4, 2.3 M) | nvidia/Qwen3.6-35B-A3B-NVFP4 |
@@ -126,10 +155,37 @@ Uploader = the Hugging Face account in front of the slash. Top 3 ranked by downl
 | bitsandbytes (NF4/8-bit) | 8,860 | unsloth (430, 2.9 M) | farbodtavakkoli (1, 171.0 k) | openbmb (6, 109.5 k) | unsloth/mistral-7b-v0.3-bnb-4bit |
 | EXLR8 | 8 | kindlingai (36, 2.6 M) | bertholomus (3, 58.6 k) | ZOFAR-LAB (1, 203) | kindlingai/glm-5.3-exlr8-k2-k3-k4 |
 | MXFP4 | 485 | amd (63, 245.7 k) | mlx-community (122, 192.5 k) | soyaakinohara (1, 166.3 k) | soyaakinohara/Qwen4-35B-A3B-Uncensored-ja-fixed-MXFP4-GGUF |
+| AutoRound | 250 | Intel (55, 478.6 k) | Lorbus (2, 228.0 k) | LeaderboardModel1 (162, 139.1 k) | Lorbus/Qwen3.6-27B-int4-AutoRound |
 | EXL3 | 553 | Mia-AiLab (47, 56.3 k) | malaiwah (10, 47.5 k) | bertholomus (7, 33.6 k) | malaiwah/GLM-5.2-EXL3-FQ-segments |
+| ROCmFPX | 32 | Harsha001 (44, 139.1 k) | ArtomYuan (6, 75.5 k) | rcmorano (32, 23.9 k) | ArtomYuan/Qwen3.8-Flash-Next-ROCmFPX |
+| Quark | 92 | amd (38, 156.5 k) | amd-quark (30, 11.0 k) | neutronai-code (19, 5.5 k) | amd/MiniMax-M3.1-Flash-Quark-MXFP4 |
+| BitNet | 210 | microsoft (6, 116.2 k) | mradermacher (26, 10.3 k) | RichardErkhov (21, 4.6 k) | microsoft/VibeVoice-ASR-BitNet |
 | INT8 W8A8 | 379 | RedHatAI (91, 72.4 k) | JoaoZaokk (1, 6.5 k) | Avesed (4, 5.8 k) | RedHatAI/Mistral-Small-24B-Instruct-2501-quantized.w8a8 |
 | EXL2 | 443 | LoneStriker (3,103, 48.2 k) | Zoyd (694, 8.5 k) | Dracones (300, 3.9 k) | icefog72/IceWhiskeyRP-7b-8bpw-exl2 |
+| HQQ | 62 | taobao-mnn (60, 101.5 k) | SocialLocalMobile (3, 1.2 k) | elrashid (27, 505) | taobao-mnn/Qwen3-4B-MNN |
 | FITQ | 35 | karwin7664 (30, 16.4 k) | aktor-lab (6, 7.6 k) | IHaBiS (5, 7.2 k) | IHaBiS/MiniMax-H3-FITQ |
+| TFQ | 21 | TensorFold (23, 5.0 k) | aakaashj (6, 1.2 k) | doth4580 (8, 947) | TensorFold/Qwen4-35B-A3B-TFQ-4.60 |
+| AQLM | 24 | ISTA-DASLab (47, 1.6 k) | Devy1 (44, 1.3 k) | TheStageAI (4, 883) | TheStageAI/gemma-4-E2B-it |
+| QuIP# | 32 | nm-testing (7, 2.4 k) | brain-lab (3, 424) | alirezamsh (1, 158) | nm-testing/Llama-3.2-1B-Instruct-quipv16-nvfp4 |
+| VPTQ | 6 | VPTQ-community (83, 994) | Tiberiw (9, 39) | alpindale (1, 17) | VPTQ-community/Meta-Llama-3.1-8B-Instruct-v12-k65536-4096-woft |
+
+### Runtime formats (not counted above)
+
+Files made for one runtime or device. Many of these models are quantized (INT4/INT8 …), many are not, so they are not in the totals or the tables above.
+
+| Runtime format | Made by | Runs in | Runs on | Model repos | Downloads (30 days) |
+|---|---|---|---|---:|---:|
+| ONNX | Microsoft / Linux Foundation | ONNX Runtime, Transformers.js | everything | 72,407 | 617.8 M |
+| OpenVINO | Intel | OpenVINO, Optimum Intel | Intel CPUs, GPUs, NPUs | 3,736 | 304.6 M |
+| Core ML | Apple | Core ML, WhisperKit | iPhone, iPad, Mac | 3,690 | 137.3 M |
+| TFLite | Google | TensorFlow Lite | phones, edge | 2,885 | 34.7 M |
+| CTranslate2 | OpenNMT / Systran | CTranslate2, faster-whisper | CPU, NVIDIA | 4,141 | 28.2 M |
+| LiteRT-LM | Google | LiteRT-LM | Android, phones, edge | 813 | 5.2 M |
+| ExecuTorch | Meta (PyTorch) | ExecuTorch | phones, edge | 982 | 939.1 k |
+| MLC LLM | MLC AI (CMU) | MLC LLM, WebLLM | phones, browsers (WebGPU), GPUs | 980 | 379.1 k |
+| TensorRT | NVIDIA | TensorRT, TensorRT-LLM | NVIDIA | 361 | 189.2 k |
+| RKLLM (Rockchip) | Rockchip | RKLLM | Rockchip NPUs (RK3588 …) | 227 | 26.1 k |
+| Qualcomm QNN | Qualcomm | QNN / ONNX Runtime QNN | Snapdragon NPUs | 403 | 17.9 k |
 
 ### How to read the numbers
 
