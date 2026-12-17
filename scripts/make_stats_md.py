@@ -30,6 +30,24 @@ PAGES = {"GGUF": "gguf", "MLX": "mlx", "GPTQ": "gptq", "AWQ": "awq", "bitsandbyt
          "INT8 W8A8": "int8-w8a8", "EXL3": "exl3", "EXLR8": "exlr8", "FITQ": "fitq", "Basalt / STQ": "basalt-stq",
          "GSQ-RCO": "gsq-rco", "Ternary": "ternary-bonsai", "Strata": "strata"}
 
+# quant types per format that are not measured (from each format's docs / pages)
+TYPES = {
+    "GSQ-RCO": ["Q2_0", "IQ2_XS", "IQ3_XXS", "IQ3_S"],
+    "NVFP4": ["NVFP4 (W4A4)", "NVFP4A16 (weights only)"],
+    "FP8": ["FP8 E4M3 per-tensor", "FP8 per-channel (dynamic)", "FP8 block 128×128"],
+    "compressed-tensors": ["W4A16", "W8A16", "W8A8 (INT8)", "W8A8 (FP8)", "FP8_DYNAMIC", "W4A8", "NVFP4", "NVFP4A16", "MXFP4"],
+    "Basalt / STQ": ["STQ-Trellis 1.5–4 bpw (v8)", "NVFP4", "INT8", "GGUF types"],
+    "AWQ": ["4-bit, group 128"],
+    "Ternary": ["PTQ1_0", "PQ2_0", "Q2_0"],
+    "Strata": ["Compact", "Balanced", "Ultra"],
+    "GPTQ": ["2-bit", "3-bit", "4-bit", "8-bit (group size 32 / 64 / 128)"],
+    "bitsandbytes (NF4/8-bit)": ["NF4", "FP4", "INT8 (LLM.int8)"],
+    "EXLR8": ["K2", "K3", "K4", "manifests: home, down1, up1, bit225, bit243, bit260, bit325, bit338"],
+    "MXFP4": ["MXFP4", "MXFP6", "MXFP8"],
+    "INT8 W8A8": ["W8A8", "W8A16"],
+    "FITQ": ["2", "2.5", "3", "3.5", "4", "5", "6", "8 bpw"],
+}
+
 f = sorted(glob.glob("data/hf-stats-*.json"))[-1]
 d = json.load(open(f))
 rows = sorted(d["formats"].items(), key=lambda x: -x[1]["downloads_30d"])
@@ -55,6 +73,31 @@ B = [f"Model repos and downloads on Hugging Face, counted on {d['date']} with "
      f"[`scripts/hf_stats.py`](scripts/hf_stats.py) (raw data: [`{f}`]({f})). "
      "Sorted by downloads in the last 30 days.", ""]
 B += combined_table()
+qf = sorted(glob.glob("data/hf-quant-types-*.json"))
+Q = json.load(open(qf[-1]))["formats"] if qf else {}
+if Q:
+    Q["MLX"]["types"] = {k: v for k, v in Q["MLX"]["types"].items() if k not in ("9-bit",)}
+B += ["", "### Quant types per format", "",
+      "How many quant types (sizes / variants) each format has, most used first. For GGUF, MLX, EXL2 and EXL3 this is "
+      f"measured on Hugging Face (raw data: [`{qf[-1] if qf else ''}`]({qf[-1] if qf else ''})): GGUF from the file names in the "
+      f"{Q.get('GGUF', {}).get('repos_checked', 0):,} most downloaded GGUF repos, the others from all repo names; "
+      "the number in brackets is how many repos use that type. For the other formats the list comes from their docs.", "",
+      "| Format | Types | Most used types |", "|---|---:|---|"]
+for k, v in rows:
+    if k in Q:
+        t = Q[k]["types"]
+        top = ", ".join(f"{a} ({b:,})" for a, b in list(t.items())[:10])
+        more = len(t) - 10
+        B.append(f"| {k} | {len(t)} | {top}{f' … [+{more} more](#all-{k.lower()}-types)' if more > 0 else ''} |")
+    elif k in TYPES:
+        B.append(f"| {k} | {len(TYPES[k])} | {', '.join(TYPES[k])} |")
+B += ["", "GGUF file names also carry uploader-specific variants (e.g. Unsloth `_XL`, bartowski `_L`: same type, "
+      "bigger embedding/output layers), so its count is higher than the ~30 types llama.cpp defines.", ""]
+for k in ("GGUF", "MLX", "EXL2", "EXL3"):
+    if k in Q:
+        t = Q[k]["types"]
+        B += [f'<details id="all-{k.lower()}-types"><summary>All {len(t)} {k} types (repos using each)</summary>', "",
+              ", ".join(f"{a} ({b:,})" for a, b in t.items()), "", "</details>", ""]
 B += ["", "### Uploaders", "",
       "Uploader = the Hugging Face account in front of the slash. Top 3 ranked by downloads in the last 30 days; "
       "in brackets: number of repos, downloads.", "",
@@ -69,8 +112,8 @@ B += ["", "### How to read the numbers", "",
 "- **Two ways of counting.** GGUF, MLX, GPTQ, AWQ, bitsandbytes, compressed-tensors and Strata use the Hugging Face library/tag filter. All others search the repo *name* (e.g. `exl3`, `nvfp4`), so they miss repos that don't name the format and may include a few unrelated repos (e.g. `basalt`, `ternary`, `gsq`).",
 "- **\"Made by\"** is who designed the format or method, not who uploads it. The engine lists come from the pages in [`formats/`](formats/) and are not complete.",
 "- **BF16** has no count: almost every original model is BF16.",
-"", "To refresh (≈2 minutes, no token needed):", "", "```bash",
-"python3 scripts/hf_stats.py > data/hf-stats-$(date +%F).json && python3 scripts/make_stats_md.py",
+"", "To refresh (≈5 minutes, no token needed):", "", "```bash",
+"python3 scripts/hf_stats.py > data/hf-stats-$(date +%F).json && python3 scripts/hf_quant_types.py > data/hf-quant-types-$(date +%F).json && python3 scripts/make_stats_md.py",
 "```"]
 
 BEGIN, END = "<!-- stats:begin -->", "<!-- stats:end -->"
