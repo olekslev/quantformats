@@ -15,11 +15,17 @@ One short page per format: what it is, how many bits, where it runs, what it is 
 | AWQ | ~4.25 | rounding method, INT4 | any NVIDIA GPU | [awq](formats/awq.md) |
 | bitsandbytes NF4 | ~4.1–4.5 | 4-bit "normal float" | fine-tuning (QLoRA) | [bnb-nf4](formats/bnb-nf4.md) |
 | GGUF (K / I-quants) | ~1.6–8.5 | file format + many quant types | CPU, every GPU, Apple | [gguf](formats/gguf.md) |
+| GSQ-RCO | ~2.4–3.5 (mixed per tensor) | better rounding + type search → normal GGUF | everything llama.cpp runs on | [gsq-rco](formats/gsq-rco.md) |
 | EXL3 | ~1–8 | trellis (QTIP) | NVIDIA consumer GPUs | [exl3](formats/exl3.md) |
 | EXLR8 | ~2.25–4 (K2/K3/K4 mix) | trellis (EXL3) → FP8, MoE | DGX Spark, FP8 GPUs | [exlr8](formats/exlr8.md) |
 | FITQ | 2–6 (+8) | trellis → INT8 | Ampere tested; others early | [fitq](formats/fitq.md) |
 | Basalt / STQ-Trellis | 1.5–4 (STQ) | engine file + trellis | Blackwell, DGX Spark (Basalt only) | [basalt-stq](formats/basalt-stq.md) |
+| Strata packs | ~2–6 (mixed per expert) | app file, experts offloaded | small NVIDIA GPUs, Macs (Strata only) | [strata](formats/strata.md) |
+| Ternary (Bonsai 2) | ~1.8–2.3 | weights −1/0/+1, trained that way | CPU, CUDA, Metal (llama.cpp) | [ternary-bonsai](formats/ternary-bonsai.md) |
+| MLX | 2–8 (4-bit ≈ 4.5) | integer, groups of 64 | Apple silicon only | [mlx](formats/mlx.md) |
 | compressed-tensors | any | checkpoint layout (llm-compressor) | vLLM | [compressed-tensors](formats/compressed-tensors.md) |
+
+How many models and downloads each format has on Hugging Face: [STATS.md](STATS.md).
 
 ## Three ideas to remember
 
