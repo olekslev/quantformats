@@ -1,13 +1,13 @@
 # NVFP4
 
-**What it is:** NVIDIA's 4-bit floating-point format for Blackwell GPUs. Tortoise uses it for both of its models.
+**What it is:** NVIDIA's 4-bit floating-point format for Blackwell GPUs.
 
 | | |
 |---|---|
 | Bits per weight | ~4.5 (4 bits + one 8-bit scale per 16 weights) |
 | Quality | ~95–98 % of BF16 on small models, >99 % on large ones (Red Hat numbers); QAD can bring it near BF16 |
 | Hardware | Native FP4 tensor cores on Blackwell only (B200, RTX 50xx / PRO 6000 `sm_120`, DGX Spark `sm_121`) |
-| Tools | NVIDIA ModelOpt, llm-compressor, TensorRT-LLM, vLLM, SGLang, tortoise |
+| Tools | NVIDIA ModelOpt, llm-compressor, TensorRT-LLM, vLLM, SGLang, TensorFold |
 
 **How it works:**
 - Every weight is an E2M1 value (16 codes: ±0, ±0.5, ±1, ±1.5, ±2, ±3, ±4, ±6).

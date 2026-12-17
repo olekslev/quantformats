@@ -7,7 +7,7 @@
 | Bits per weight | Every routed expert stored at 2, 3 and 4 bits; a manifest picks the mix at load time (~2.25–4, `home` mix ≈ 3.25) |
 | Quality | Calibrated rounding (LDLQ/GPTQ against ~2M-token Hessians); no public comparison to other formats yet |
 | Hardware | NVIDIA with FP8 tensor cores; built for DGX Spark (GB10) clusters, TP = 3–7 |
-| Tools | `exlr8writer` (Python writer), PyTorch reference loader, CUDA kernels; releases: GLM-5.3, GLM-5.3-Flash, DeepSeek-V4.1-Flash |
+| Tools | `exlr8writer` (Python writer), PyTorch reference loader, CUDA kernels; engines: gr8, TensorFold; releases: GLM-5.3, GLM-5.3-Flash, DeepSeek-V4.1-Flash |
 
 **How it works:**
 - Same codec as EXL3: Hadamard rotation, 16×16 tiles, trellis bit stream picked by Viterbi search.
