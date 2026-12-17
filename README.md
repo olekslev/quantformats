@@ -40,38 +40,38 @@ See also: [popularity, makers, engines and uploaders](#popularity-makers-and-eng
 
 <!-- stats:begin -->
 
-**27 quant formats · 363,322 model repos · 59,012 uploaders · 909.3 M downloads in 30 days · 6.2 B all time** (each repo counted once).
+**27 quant formats · 363,033 model repos · 58,937 uploaders · 909.4 M downloads in 30 days · 6.2 B all time** (each repo counted once).
 
 Model repos and downloads on Hugging Face, counted on 2026-12-17 with [`scripts/hf_stats.py`](scripts/hf_stats.py) (raw data: [`data/hf-stats-2026-12-17.json`](data/hf-stats-2026-12-17.json)). Sorted by downloads in the last 30 days.
 
 | Format | Made by | Engines that run it | Model repos | Downloads (30 days) | Downloads (all time) |
 |---|---|---|---:|---:|---:|
-| [GGUF](formats/gguf.md) | ggml / llama.cpp project | llama.cpp, Ollama, LM Studio, KoboldCpp, many apps | 236,508 | 739.0 M | 3.9 B |
-| [MLX](formats/mlx.md) | Apple | mlx-lm, LM Studio, Ollama (MLX backend), TensorFold | 33,360 | 56.9 M | 541.2 M |
-| [GSQ-RCO](formats/gsq-rco.md) | IST Austria DASLab | llama.cpp and all GGUF engines | 509 | 34.8 M | 74.8 M |
-| [NVFP4](formats/nvfp4.md) | NVIDIA | TensorRT-LLM, vLLM, SGLang, TensorFold | 5,945 | 34.2 M | 341.7 M |
+| [GGUF](formats/gguf.md) | ggml / llama.cpp project | llama.cpp, Ollama, LM Studio, KoboldCpp, many apps | 236,514 | 739.1 M | 3.9 B |
+| [MLX](formats/mlx.md) | Apple | mlx-lm, LM Studio, TensorFold | 33,362 | 56.9 M | 541.2 M |
+| [GSQ-RCO](formats/gsq-rco.md) | IST Austria DASLab | llama.cpp and all GGUF engines | 414 | 34.7 M | 74.5 M |
+| [NVFP4](formats/nvfp4.md) | NVIDIA | TensorRT-LLM, vLLM, SGLang, TensorFold | 5,946 | 34.2 M | 341.7 M |
 | [FP8](formats/fp8.md) | NVIDIA / Arm / Intel (OCP standard) | vLLM, SGLang, TensorRT-LLM, TensorFold | 6,877 | 32.4 M | 517.5 M |
-| [compressed-tensors](formats/compressed-tensors.md) | Neural Magic / Red Hat (llm-compressor) | vLLM, SGLang, Transformers | 12,206 | 26.5 M | 455.7 M |
-| [Basalt / STQ](formats/basalt-stq.md) | jesdga (Basalt) | Basalt | 378 | 21.8 M | 25.5 M |
+| [compressed-tensors](formats/compressed-tensors.md) | Neural Magic / Red Hat (llm-compressor) | vLLM, SGLang, Transformers | 12,208 | 26.5 M | 455.7 M |
+| [Basalt / STQ](formats/basalt-stq.md) | jesdga (Basalt) | Basalt | 359 | 21.8 M | 25.5 M |
 | [AWQ](formats/awq.md) | MIT Han Lab | vLLM, SGLang, Transformers, TensorRT-LLM | 8,612 | 15.3 M | 406.0 M |
-| [Ternary](formats/ternary-bonsai.md) | PrismML (Bonsai) | PrismML llama.cpp fork; upstream llama.cpp (Q2_0 only) | 767 | 11.1 M | 32.4 M |
-| [Strata](formats/strata.md) | Niko1221 (Strata app) | Strata | 291 | 8.5 M | 12.3 M |
+| [Ternary](formats/ternary-bonsai.md) | PrismML (Bonsai) | PrismML llama.cpp fork; upstream llama.cpp (Q2_0 only) | 696 | 11.1 M | 32.4 M |
+| [Strata](formats/strata.md) | Niko1221 (Strata app) | Strata | 143 | 6.2 M | 8.9 M |
 | [GPTQ](formats/gptq.md) | research paper (IST Austria); GPTQModel | vLLM, SGLang, Transformers, ExLlama | 9,393 | 6.0 M | 153.4 M |
 | [bitsandbytes (NF4/8-bit)](formats/bnb-nf4.md) | Tim Dettmers / bitsandbytes | Transformers, PEFT, Unsloth | 43,282 | 3.8 M | 158.4 M |
 | [EXLR8](formats/exlr8.md) | Kindling AI | gr8 (DGX Spark), TensorFold | 48 | 2.6 M | 4.8 M |
 | [MXFP4](formats/mxfp4.md) | Open Compute Project (AMD, Arm, Intel, Meta, Microsoft, NVIDIA, Qualcomm) | vLLM, SGLang, llama.cpp, MLX, TensorFold | 2,062 | 1.3 M | 18.4 M |
 | [AutoRound](formats/autoround.md) | Intel | Transformers, vLLM, SGLang, llama.cpp (GGUF export) | 1,997 | 1.1 M | 18.3 M |
-| [EXL3](formats/exl3.md) | turboderp (ExLlamaV3) | ExLlamaV3, TabbyAPI, TensorFold | 3,156 | 403.5 k | 1.4 M |
+| [EXL3](formats/exl3.md) | turboderp (ExLlamaV3) | ExLlamaV3, TabbyAPI, TensorFold | 3,155 | 403.5 k | 1.4 M |
 | [ROCmFPX](formats/rocmfpx.md) | HV3002 (llama.cpp fork) | ROCmFPX fork, strix.cpp | 164 | 276.4 k | 634.7 k |
-| [Quark](formats/quark.md) | AMD | vLLM, SGLang (ROCm) | 284 | 197.2 k | 1.8 M |
+| [Quark](formats/quark.md) | AMD | vLLM, SGLang (ROCm) | 152 | 173.5 k | 1.7 M |
 | [BitNet](formats/bitnet.md) | Microsoft | bitnet.cpp, llama.cpp, Transformers | 463 | 162.5 k | 2.0 M |
 | [INT8 W8A8](formats/int8-w8a8.md) | SmoothQuant (MIT); llm-compressor | vLLM, TensorRT-LLM | 1,421 | 130.6 k | 16.4 M |
-| EXL2 | turboderp (ExLlamaV2) | ExLlamaV2, TabbyAPI | 9,119 | 110.8 k | 1.6 M |
+| EXL2 | turboderp (ExLlamaV2) | ExLlamaV2, TabbyAPI | 9,112 | 110.8 k | 1.6 M |
 | [HQQ](formats/hqq.md) | Mobius Labs | Transformers, torchao / gemlite | 309 | 105.7 k | 817.7 k |
-| [FITQ](formats/fitq.md) | Morrowmake | TensorFold | 118 | 36.2 k | 36.3 k |
-| [TFQ](formats/tfq.md) | TensorFold | TensorFold | 57 | 8.2 k | 8.5 k |
+| [FITQ](formats/fitq.md) | Morrowmake | TensorFold | 107 | 36.0 k | 36.0 k |
+| [TFQ](formats/tfq.md) | TensorFold | TensorFold | 39 | 7.7 k | 7.7 k |
 | [AQLM](formats/aqlm.md) | Yandex / IST Austria | Transformers (aqlm) | 150 | 5.6 k | 346.9 k |
-| [QuIP#](formats/quip-sharp.md) | Cornell RelaxML | reference code | 91 | 3.4 k | 493.7 k |
+| [QuIP#](formats/quip-sharp.md) | Cornell RelaxML | reference code | 77 | 1.1 k | 484.1 k |
 | [VPTQ](formats/vptq.md) | Microsoft | Transformers (vptq) | 96 | 1.1 k | 32.8 k |
 
 ### Quant types per format
@@ -141,32 +141,32 @@ Uploader = the Hugging Face account in front of the slash. Top 3 ranked by downl
 
 | Format | Uploaders | 1st | 2nd | 3rd | Most downloaded repo |
 |---|---:|---|---|---|---|
-| GGUF | 42,216 | unsloth (401, 129.0 M) | mradermacher (75,530, 82.1 M) | AtomicChat (143, 28.8 M) | unsloth/Qwen4-35B-A3B-GGUF |
-| MLX | 5,343 | lmstudio-community (333, 30.3 M) | mlx-community (5,694, 12.5 M) | ornith-ai (8, 2.7 M) | mlx-community/parakeet-tdt-0.6b-v3 |
-| GSQ-RCO | 268 | ISTA-DASLab (14, 18.3 M) | ukisai (4, 5.4 M) | SC117 (4, 4.4 M) | ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF |
+| GGUF | 42,218 | unsloth (401, 129.0 M) | mradermacher (75,531, 82.2 M) | AtomicChat (143, 28.8 M) | unsloth/Qwen4-35B-A3B-GGUF |
+| MLX | 5,344 | lmstudio-community (333, 30.3 M) | mlx-community (5,694, 12.5 M) | ornith-ai (8, 2.7 M) | mlx-community/parakeet-tdt-0.6b-v3 |
+| GSQ-RCO | 238 | ISTA-DASLab (7, 18.3 M) | ukisai (4, 5.4 M) | SC117 (4, 4.4 M) | ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF |
 | NVFP4 | 1,939 | nvidia (98, 8.6 M) | unsloth (19, 5.0 M) | ornith-ai (4, 2.3 M) | nvidia/Qwen3.6-35B-A3B-NVFP4 |
 | FP8 | 2,509 | Qwen (41, 17.1 M) | RedHatAI (208, 2.8 M) | unsloth (104, 2.0 M) | Qwen/Qwen3.8-27B-FP8 |
 | compressed-tensors | 2,937 | cyankiwi (329, 5.1 M) | unsloth (52, 5.0 M) | RedHatAI (459, 4.7 M) | unsloth/Qwen3.8-27B-NVFP4 |
-| Basalt / STQ | 191 | jesdga (9, 14.6 M) | Shockem (7, 1.1 M) | florian862-art (9, 878.5 k) | jesdga/Qwen3.8-Flash-Next-Basalt |
-| AWQ | 1,635 | Qwen (40, 7.9 M) | QuantTrio (49, 1.5 M) | hugging-quants (5, 987.9 k) | Qwen/Qwen3-14B-AWQ |
-| Ternary | 345 | prism-ml (27, 10.2 M) | AtomicChat (7, 167.1 k) | OS-Software (5, 132.7 k) | prism-ml/Ternary-Bonsai-2-9B-gguf |
-| Strata | 186 | strata-engine (5, 2.1 M) | Maximilian228 (7, 1.9 M) | SC117 (2, 893.6 k) | strata-engine/Qwen4-35B-A3B-Strata |
+| Basalt / STQ | 175 | jesdga (9, 14.6 M) | Shockem (7, 1.1 M) | florian862-art (9, 878.5 k) | jesdga/Qwen3.8-Flash-Next-Basalt |
+| AWQ | 1,635 | Qwen (40, 7.9 M) | QuantTrio (49, 1.5 M) | hugging-quants (5, 989.9 k) | Qwen/Qwen3-14B-AWQ |
+| Ternary | 329 | prism-ml (27, 10.2 M) | AtomicChat (7, 167.1 k) | OS-Software (5, 132.7 k) | prism-ml/Ternary-Bonsai-2-9B-gguf |
+| Strata | 97 | strata-engine (4, 2.1 M) | Maximilian228 (7, 1.9 M) | SC117 (2, 893.6 k) | strata-engine/Qwen4-35B-A3B-Strata |
 | GPTQ | 1,943 | sfumato-ai (4, 2.3 M) | Maximilian228 (9, 1.0 M) | Qwen (74, 1.0 M) | sfumato-ai/MiniMax-H3-INT4 |
 | bitsandbytes (NF4/8-bit) | 8,860 | unsloth (430, 2.9 M) | farbodtavakkoli (1, 171.0 k) | openbmb (6, 109.5 k) | unsloth/mistral-7b-v0.3-bnb-4bit |
 | EXLR8 | 8 | kindlingai (36, 2.6 M) | bertholomus (3, 58.6 k) | ZOFAR-LAB (1, 203) | kindlingai/glm-5.3-exlr8-k2-k3-k4 |
 | MXFP4 | 485 | amd (63, 245.7 k) | mlx-community (122, 192.5 k) | soyaakinohara (1, 166.3 k) | soyaakinohara/Qwen4-35B-A3B-Uncensored-ja-fixed-MXFP4-GGUF |
 | AutoRound | 250 | Intel (55, 478.6 k) | Lorbus (2, 228.0 k) | LeaderboardModel1 (162, 139.1 k) | Lorbus/Qwen3.6-27B-int4-AutoRound |
-| EXL3 | 553 | Mia-AiLab (47, 56.3 k) | malaiwah (10, 47.5 k) | bertholomus (7, 33.6 k) | malaiwah/GLM-5.2-EXL3-FQ-segments |
+| EXL3 | 552 | Mia-AiLab (47, 56.3 k) | malaiwah (10, 47.5 k) | bertholomus (7, 33.6 k) | malaiwah/GLM-5.2-EXL3-FQ-segments |
 | ROCmFPX | 32 | Harsha001 (44, 139.1 k) | ArtomYuan (6, 75.5 k) | rcmorano (32, 23.9 k) | ArtomYuan/Qwen3.8-Flash-Next-ROCmFPX |
-| Quark | 92 | amd (38, 156.5 k) | amd-quark (30, 11.0 k) | neutronai-code (19, 5.5 k) | amd/MiniMax-M3.1-Flash-Quark-MXFP4 |
+| Quark | 47 | amd (38, 156.5 k) | amd-quark (30, 11.0 k) | mradermacher (2, 908) | amd/MiniMax-M3.1-Flash-Quark-MXFP4 |
 | BitNet | 210 | microsoft (6, 116.2 k) | mradermacher (26, 10.3 k) | RichardErkhov (21, 4.6 k) | microsoft/VibeVoice-ASR-BitNet |
 | INT8 W8A8 | 379 | RedHatAI (91, 72.4 k) | JoaoZaokk (1, 6.5 k) | Avesed (4, 5.8 k) | RedHatAI/Mistral-Small-24B-Instruct-2501-quantized.w8a8 |
 | EXL2 | 443 | LoneStriker (3,103, 48.2 k) | Zoyd (694, 8.5 k) | Dracones (300, 3.9 k) | icefog72/IceWhiskeyRP-7b-8bpw-exl2 |
 | HQQ | 62 | taobao-mnn (60, 101.5 k) | SocialLocalMobile (3, 1.2 k) | elrashid (27, 505) | taobao-mnn/Qwen3-4B-MNN |
-| FITQ | 35 | karwin7664 (30, 16.4 k) | aktor-lab (6, 7.6 k) | IHaBiS (5, 7.2 k) | IHaBiS/MiniMax-H3-FITQ |
-| TFQ | 21 | TensorFold (23, 5.0 k) | aakaashj (6, 1.2 k) | doth4580 (8, 947) | TensorFold/Qwen4-35B-A3B-TFQ-4.60 |
+| FITQ | 32 | karwin7664 (30, 16.4 k) | aktor-lab (6, 7.6 k) | IHaBiS (5, 7.2 k) | IHaBiS/MiniMax-H3-FITQ |
+| TFQ | 11 | TensorFold (19, 4.8 k) | doth4580 (8, 947) | aakaashj (4, 783) | TensorFold/Qwen4-35B-A3B-TFQ-4.60 |
 | AQLM | 24 | ISTA-DASLab (47, 1.6 k) | Devy1 (44, 1.3 k) | TheStageAI (4, 883) | TheStageAI/gemma-4-E2B-it |
-| QuIP# | 32 | nm-testing (7, 2.4 k) | brain-lab (3, 424) | alirezamsh (1, 158) | nm-testing/Llama-3.2-1B-Instruct-quipv16-nvfp4 |
+| QuIP# | 25 | brain-lab (3, 424) | nm-testing (4, 284) | alirezamsh (1, 158) | nm-testing/Llama-3.2-1B-Instruct-quip-w4a16 |
 | VPTQ | 6 | VPTQ-community (83, 994) | Tiberiw (9, 39) | alpindale (1, 17) | VPTQ-community/Meta-Llama-3.1-8B-Instruct-v12-k65536-4096-woft |
 
 ### Runtime formats (not counted above)
@@ -175,23 +175,24 @@ Files made for one runtime or device. Many of these models are quantized (INT4/I
 
 | Runtime format | Made by | Runs in | Runs on | Model repos | Downloads (30 days) |
 |---|---|---|---|---:|---:|
-| ONNX | Microsoft / Linux Foundation | ONNX Runtime, Transformers.js | everything | 72,407 | 617.8 M |
+| ONNX | Microsoft / Linux Foundation | ONNX Runtime, Transformers.js | everything | 72,409 | 617.8 M |
 | OpenVINO | Intel | OpenVINO, Optimum Intel | Intel CPUs, GPUs, NPUs | 3,736 | 304.6 M |
 | Core ML | Apple | Core ML, WhisperKit | iPhone, iPad, Mac | 3,690 | 137.3 M |
 | TFLite | Google | TensorFlow Lite | phones, edge | 2,885 | 34.7 M |
 | CTranslate2 | OpenNMT / Systran | CTranslate2, faster-whisper | CPU, NVIDIA | 4,141 | 28.2 M |
 | LiteRT-LM | Google | LiteRT-LM | Android, phones, edge | 813 | 5.2 M |
-| ExecuTorch | Meta (PyTorch) | ExecuTorch | phones, edge | 982 | 939.1 k |
-| MLC LLM | MLC AI (CMU) | MLC LLM, WebLLM | phones, browsers (WebGPU), GPUs | 980 | 379.1 k |
+| ExecuTorch | Meta (PyTorch) | ExecuTorch | phones, edge | 982 | 939.5 k |
+| MLC LLM | MLC AI (CMU) | MLC LLM, WebLLM | phones, browsers (WebGPU), GPUs | 980 | 379.2 k |
 | TensorRT | NVIDIA | TensorRT, TensorRT-LLM | NVIDIA | 361 | 189.2 k |
 | RKLLM (Rockchip) | Rockchip | RKLLM | Rockchip NPUs (RK3588 …) | 227 | 26.1 k |
-| Qualcomm QNN | Qualcomm | QNN / ONNX Runtime QNN | Snapdragon NPUs | 403 | 17.9 k |
+| Qualcomm QNN | Qualcomm | QNN / ONNX Runtime QNN | Snapdragon NPUs | 313 | 16.4 k |
 
 ### How to read the numbers
 
 - **Downloads ≠ users.** Hugging Face counts download requests for a repo (one per `config.json`/weights fetch). Repeated downloads, CI and mirrors all count.
 - **The rows overlap.** GSQ-RCO, Ternary and many NVFP4/MXFP4 repos are also GGUF files; NVFP4 and FP8 repos are often stored as compressed-tensors. Don't add the rows up.
-- **Two ways of counting.** GGUF, MLX, GPTQ, AWQ, bitsandbytes, compressed-tensors and Strata use the Hugging Face library/tag filter. All others search the repo *name* (e.g. `exl3`, `nvfp4`), so they miss repos that don't name the format and may include a few unrelated repos (e.g. `basalt`, `ternary`, `gsq`).
+- **Two ways of counting.** GGUF, MLX, GPTQ, AWQ, bitsandbytes, compressed-tensors, AutoRound, HQQ, AQLM and VPTQ use the Hugging Face library/tag filter. All others search the repo *name* (e.g. `exl3`, `nvfp4`) and keep only names that match a stricter pattern (so `fitq` does not count `FitQuest`). They miss repos that don't name the format, and a few unrelated repos can remain.
+- **"New"** (orange on the slides) means the format's first repo on Hugging Face is from 2026.
 - **"Made by"** is who designed the format or method, not who uploads it. The engine lists come from the pages in [`formats/`](formats/) and are not complete.
 - **BF16** has no count: almost every original model is BF16.
 

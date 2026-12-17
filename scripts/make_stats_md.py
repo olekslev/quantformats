@@ -6,7 +6,7 @@ import glob, json, re
 # format -> (who made the format, engines that run it); from the pages in formats/
 INFO = {
     "GGUF": ("ggml / llama.cpp project", "llama.cpp, Ollama, LM Studio, KoboldCpp, many apps"),
-    "MLX": ("Apple", "mlx-lm, LM Studio, Ollama (MLX backend), TensorFold"),
+    "MLX": ("Apple", "mlx-lm, LM Studio, TensorFold"),
     "GPTQ": ("research paper (IST Austria); GPTQModel", "vLLM, SGLang, Transformers, ExLlama"),
     "AWQ": ("MIT Han Lab", "vLLM, SGLang, Transformers, TensorRT-LLM"),
     "bitsandbytes (NF4/8-bit)": ("Tim Dettmers / bitsandbytes", "Transformers, PEFT, Unsloth"),
@@ -155,7 +155,8 @@ if RT:
 B += ["", "### How to read the numbers", "",
 "- **Downloads ≠ users.** Hugging Face counts download requests for a repo (one per `config.json`/weights fetch). Repeated downloads, CI and mirrors all count.",
 "- **The rows overlap.** GSQ-RCO, Ternary and many NVFP4/MXFP4 repos are also GGUF files; NVFP4 and FP8 repos are often stored as compressed-tensors. Don't add the rows up.",
-"- **Two ways of counting.** GGUF, MLX, GPTQ, AWQ, bitsandbytes, compressed-tensors and Strata use the Hugging Face library/tag filter. All others search the repo *name* (e.g. `exl3`, `nvfp4`), so they miss repos that don't name the format and may include a few unrelated repos (e.g. `basalt`, `ternary`, `gsq`).",
+"- **Two ways of counting.** GGUF, MLX, GPTQ, AWQ, bitsandbytes, compressed-tensors, AutoRound, HQQ, AQLM and VPTQ use the Hugging Face library/tag filter. All others search the repo *name* (e.g. `exl3`, `nvfp4`) and keep only names that match a stricter pattern (so `fitq` does not count `FitQuest`). They miss repos that don't name the format, and a few unrelated repos can remain.",
+"- **\"New\"** (orange on the slides) means the format's first repo on Hugging Face is from 2026.",
 "- **\"Made by\"** is who designed the format or method, not who uploads it. The engine lists come from the pages in [`formats/`](formats/) and are not complete.",
 "- **BF16** has no count: almost every original model is BF16.",
 "", "To refresh (≈5 minutes, no token needed):", "", "```bash",

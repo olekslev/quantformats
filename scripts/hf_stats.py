@@ -11,34 +11,38 @@ import json, re, sys, time, urllib.request, urllib.parse
 
 API = "https://huggingface.co/api/models"
 # format -> (kind, value[, exclude regex]); kind "filter" = HF tag/library, "search" = text in repo name
+# format -> (kind, value, exclude regex, include regex)
+# kind "filter" = HF tag/library, "search" = text in repo name. A name search also matches unrelated
+# names (e.g. "fitq" in "FitQuest"), so name searches carry an include regex that the repo id must match.
+WORD = r"(?<![a-z0-9]){}(?![a-z0-9])"
 QUERIES = {
-    "GGUF": ("filter", "gguf"),
-    "MLX": ("filter", "mlx"),
-    "GPTQ": ("filter", "gptq"),
-    "AWQ": ("filter", "awq"),
-    "bitsandbytes (NF4/8-bit)": ("filter", "bitsandbytes"),
-    "compressed-tensors": ("filter", "compressed-tensors"),
-    "FP8": ("search", "fp8"),
-    "NVFP4": ("search", "nvfp4"),
-    "MXFP4": ("search", "mxfp4"),
-    "INT8 W8A8": ("search", "w8a8"),
-    "EXL2": ("search", "exl2"),
-    "EXL3": ("search", "exl3"),
-    "EXLR8": ("search", "exlr8"),
-    "FITQ": ("search", "fitq"),
-    "Basalt / STQ": ("search", "basalt"),
-    "GSQ-RCO": ("search", "gsq"),
-    "Ternary": ("search", "ternary"),
-    "Strata": ("filter", "strata"),
-    "AutoRound": ("filter", "auto-round"),
-    "ROCmFPX": ("search", "rocmfpx"),
-    "Quark": ("search", "quark"),
-    "BitNet": ("search", "bitnet", r"tiny-random"),
-    "HQQ": ("filter", "hqq"),
-    "AQLM": ("filter", "aqlm"),
-    "QuIP#": ("search", "quip", r"quipu"),
-    "TFQ": ("search", "tfq"),
-    "VPTQ": ("filter", "vptq"),
+    "GGUF": ("filter", "gguf", None, None),
+    "MLX": ("filter", "mlx", None, None),
+    "GPTQ": ("filter", "gptq", None, None),
+    "AWQ": ("filter", "awq", None, None),
+    "bitsandbytes (NF4/8-bit)": ("filter", "bitsandbytes", None, None),
+    "compressed-tensors": ("filter", "compressed-tensors", None, None),
+    "FP8": ("search", "fp8", None, r"(?<![a-z0-9])fp8"),
+    "NVFP4": ("search", "nvfp4", None, r"nvfp4"),
+    "MXFP4": ("search", "mxfp4", None, r"mxfp4"),
+    "INT8 W8A8": ("search", "w8a8", None, r"w8a8"),
+    "EXL2": ("search", "exl2", None, WORD.format("exl2")),
+    "EXL3": ("search", "exl3", None, WORD.format("exl3")),
+    "EXLR8": ("search", "exlr8", None, WORD.format("exlr8")),
+    "FITQ": ("search", "fitq", None, WORD.format("fitq")),
+    "Basalt / STQ": ("search", "basalt", None, r"[-_.]basalt(?![a-z0-9])|(?<![a-z0-9])stq(?![a-z0-9])"),
+    "GSQ-RCO": ("search", "gsq", None, r"gsq[-_.]?rco"),
+    "Ternary": ("search", "ternary", r"bert|classif|sentiment|gender", WORD.format("ternary")),
+    "Strata": ("search", "strata", r"train-strata|pse-strata|neve-strata", r"[-_.]strata(?![a-z0-9])"),
+    "AutoRound": ("filter", "auto-round", None, None),
+    "ROCmFPX": ("search", "rocmfpx", None, r"rocmfpx"),
+    "Quark": ("search", "quark", None, r"[-_.]quark(?![a-z0-9])"),
+    "BitNet": ("search", "bitnet", r"tiny-random", r"bitnet"),
+    "HQQ": ("filter", "hqq", None, None),
+    "AQLM": ("filter", "aqlm", None, None),
+    "QuIP#": ("search", "quip", None, r"(?<![a-z0-9])quip(?![a-z0-9u])|quip-?sharp|quipsharp"),
+    "TFQ": ("search", "tfq", None, r"(?<![a-z0-9])tfq[-_]?\d"),
+    "VPTQ": ("filter", "vptq", None, None),
 }
 # runtime / export formats: models for one runtime or device, often but not always quantized.
 # Counted separately and NOT included in the totals.
@@ -52,8 +56,8 @@ RUNTIME = {
     "CTranslate2": ("filter", "ctranslate2"),
     "TensorRT": ("filter", "tensorrt"),
     "MLC LLM": ("filter", "mlc-llm"),
-    "Qualcomm QNN": ("search", "qnn"),
-    "RKLLM (Rockchip)": ("search", "rkllm"),
+    "Qualcomm QNN": ("search", "qnn", None, r"(?<![a-z0-9])qnn(?![a-z0-9])"),
+    "RKLLM (Rockchip)": ("search", "rkllm", None, r"rkllm"),
 }
 
 def fetch(url):
@@ -71,11 +75,13 @@ def fetch(url):
 
 SEEN = {}  # repo id -> (downloads_30d, downloads_all_time): de-duplicated across formats
 
-def count(kind, value, exclude=None, track=True):
+def count(kind, value, exclude=None, include=None, track=True):
     params = [(kind, value), ("limit", "1000"),
-              ("expand[]", "downloads"), ("expand[]", "downloadsAllTime")]
+              ("expand[]", "downloads"), ("expand[]", "downloadsAllTime"),
+              ("expand[]", "createdAt")]
     url = API + "?" + urllib.parse.urlencode(params)
     repos = dl30 = dlall = 0
+    first = None
     top = []
     authors = {}  # author -> [repos, downloads_30d]
     while url:
@@ -83,6 +89,11 @@ def count(kind, value, exclude=None, track=True):
         for m in data:
             if exclude and re.search(exclude, m["id"], re.I):
                 continue
+            if include and not re.search(include, m["id"], re.I):
+                continue
+            c = (m.get("createdAt") or "")[:10]
+            if c and (not first or c < first):
+                first = c
             repos += 1
             d = m.get("downloads") or 0
             dl30 += d
@@ -96,7 +107,7 @@ def count(kind, value, exclude=None, track=True):
         top = sorted(top, reverse=True)[:3]
         mt = re.search(r'<([^>]+)>;\s*rel="next"', link)
         url = mt.group(1) if mt else None
-    return {"repos": repos, "downloads_30d": dl30, "downloads_all_time": dlall,
+    return {"repos": repos, "first_repo": first, "downloads_30d": dl30, "downloads_all_time": dlall,
             "top": [i for _, i in top],
             "authors_total": len(authors),
             "top_creators": [{"author": k, "repos": v[0], "downloads_30d": v[1]}
