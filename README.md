@@ -54,6 +54,58 @@ Model repos and downloads on Hugging Face, counted on 2026-12-17 with [`scripts/
 | EXL2 | turboderp (ExLlamaV2) | ExLlamaV2, TabbyAPI | 9,119 | 111.0 k | 1.6 M |
 | [FITQ](formats/fitq.md) | Morrowmake | TensorFold | 118 | 36.2 k | 36.3 k |
 
+### Quant types per format
+
+How many quant types (sizes / variants) each format has, most used first. For GGUF, MLX, EXL2 and EXL3 this is measured on Hugging Face (raw data: [`data/hf-quant-types-2026-12-17.json`](data/hf-quant-types-2026-12-17.json)): GGUF from the file names in the 2,000 most downloaded GGUF repos, the others from all repo names; the number in brackets is how many repos use that type. For the other formats the list comes from their docs.
+
+| Format | Types | Most used types |
+|---|---:|---|
+| GGUF | 67 | Q4_K_M (1,415), Q8_0 (1,412), Q6_K (1,228), Q5_K_M (1,143), Q3_K_M (938), Q4_K_S (879), IQ4_XS (875), Q2_K (847), Q5_K_S (830), Q3_K_S (755) … [+57 more](#all-gguf-types) |
+| MLX | 14 | 4-bit (6,545), 8-bit (4,348), 6-bit (1,936), BF16 (1,622), FP16 (1,518), 5-bit (756), MXFP4 (730), 3-bit (712), 2-bit (554), MXFP8 (478) … [+4 more](#all-mlx-types) |
+| GSQ-RCO | 4 | Q2_0, IQ2_XS, IQ3_XXS, IQ3_S |
+| NVFP4 | 2 | NVFP4 (W4A4), NVFP4A16 (weights only) |
+| FP8 | 3 | FP8 E4M3 per-tensor, FP8 per-channel (dynamic), FP8 block 128×128 |
+| compressed-tensors | 9 | W4A16, W8A16, W8A8 (INT8), W8A8 (FP8), FP8_DYNAMIC, W4A8, NVFP4, NVFP4A16, MXFP4 |
+| Basalt / STQ | 4 | STQ-Trellis 1.5–4 bpw (v8), NVFP4, INT8, GGUF types |
+| AWQ | 1 | 4-bit, group 128 |
+| Ternary | 3 | PTQ1_0, PQ2_0, Q2_0 |
+| Strata | 3 | Compact, Balanced, Ultra |
+| GPTQ | 4 | 2-bit, 3-bit, 4-bit, 8-bit (group size 32 / 64 / 128) |
+| bitsandbytes (NF4/8-bit) | 3 | NF4, FP4, INT8 (LLM.int8) |
+| EXLR8 | 4 | K2, K3, K4, manifests: home, down1, up1, bit225, bit243, bit260, bit325, bit338 |
+| MXFP4 | 3 | MXFP4, MXFP6, MXFP8 |
+| EXL3 | 194 | 4 bpw (417), 6 bpw (207), 3 bpw (190), 8 bpw (147), 5 bpw (132), 4.5 bpw (100), 3.5 bpw (97), 2.5 bpw (58), 2 bpw (42), 2.9 bpw (37) … [+184 more](#all-exl3-types) |
+| INT8 W8A8 | 2 | W8A8, W8A16 |
+| EXL2 | 114 | 4 bpw (1,149), 8 bpw (1,101), 6 bpw (1,055), 5 bpw (923), 3 bpw (779), 3.5 bpw (309), 6.5 bpw (248), 4.5 bpw (214), 4.65 bpw (212), 2.4 bpw (177) … [+104 more](#all-exl2-types) |
+| FITQ | 8 | 2, 2.5, 3, 3.5, 4, 5, 6, 8 bpw |
+
+GGUF file names also carry uploader-specific variants (e.g. Unsloth `_XL`, bartowski `_L`: same type, bigger embedding/output layers), so its count is higher than the ~30 types llama.cpp defines.
+
+<details id="all-gguf-types"><summary>All 67 GGUF types (repos using each)</summary>
+
+Q4_K_M (1,415), Q8_0 (1,412), Q6_K (1,228), Q5_K_M (1,143), Q3_K_M (938), Q4_K_S (879), IQ4_XS (875), Q2_K (847), Q5_K_S (830), Q3_K_S (755), Q4_0 (700), BF16 (668), Q3_K_L (633), IQ3_XXS (617), IQ2_M (586), IQ2_XXS (499), Q4_1 (487), IQ3_M (470), F16 (460), IQ4_NL (441), IQ1_M (422), IQ2_XS (411), IQ2_S (393), IQ3_XS (393), IQ1_S (364), Q3_K_XL (358), IQ3_S (342), Q2_K_L (249), Q4_K_XL (247), Q2_K_XL (222), Q5_K_XL (194), Q6_K_XL (190), Q8_K_XL (183), Q4_K_L (180), Q5_0 (173), Q6_K_L (167), Q2_K_S (160), Q5_K_L (137), Q4_K (123), Q5_1 (116), F32 (89), Q5_K (81), MXFP4 (76), Q3_K (59), Q6_K_S (43), NVFP4 (39), TQ1_0 (38), Q2_0 (21), PQ2_0 (21), Q6_K_M (20), PTQ1_0 (20), Q8_K (15), Q8_K_L (13), Q2_K_M (12), TQ2_0 (12), Q1_0 (11), IQ3_K (4), TQ2_1 (3), TQ3_0 (3), Q2_2 (2), Q2_1 (2), IQ5_K (2), IQ4_K (2), IQ1_XS (2), IQ1_XXS (2), IQ4_XXS (1), Q6_0 (1)
+
+</details>
+
+<details id="all-mlx-types"><summary>All 14 MLX types (repos using each)</summary>
+
+4-bit (6,545), 8-bit (4,348), 6-bit (1,936), BF16 (1,622), FP16 (1,518), 5-bit (756), MXFP4 (730), 3-bit (712), 2-bit (554), MXFP8 (478), NVFP4 (295), DWQ (distilled) (157), 1-bit (23), 7-bit (10)
+
+</details>
+
+<details id="all-exl2-types"><summary>All 114 EXL2 types (repos using each)</summary>
+
+4 bpw (1,149), 8 bpw (1,101), 6 bpw (1,055), 5 bpw (923), 3 bpw (779), 3.5 bpw (309), 6.5 bpw (248), 4.5 bpw (214), 4.65 bpw (212), 2.4 bpw (177), 2.5 bpw (137), 3.75 bpw (132), 4.25 bpw (123), 7 bpw (94), 5.5 bpw (80), 2.2 bpw (73), 2.65 bpw (51), 2 bpw (49), 2.25 bpw (44), 1 bpw (42), 2.8 bpw (32), 2.75 bpw (26), 2.6 bpw (25), 4.2 bpw (25), 7.5 bpw (19), 2.3 bpw (15), 2.55 bpw (14), 3.7 bpw (13), 2.7 bpw (11), 2.85 bpw (11), 3.25 bpw (11), 3.2 bpw (10), 4.6 bpw (8), 6.9 bpw (8), 6.3 bpw (7), 4.125 bpw (6), 7.1 bpw (6), 4.7 bpw (6), 4.85 bpw (5), 3.8 bpw (5), 0.2 bpw (5), 8.1 bpw (5), 4.75 bpw (5), 8.05 bpw (5), 2.18 bpw (4), 5.6 bpw (4), 2.9 bpw (4), 6.4 bpw (4), 4.8 bpw (4), 4.3 bpw (4), 4.86 bpw (4), 1.5 bpw (4), 4.1 bpw (3), 2.64 bpw (3), 31 bpw (3), 3.1 bpw (3), 50 bpw (3), 2.24 bpw (3), 4.4 bpw (3), 4.55 bpw (3), 8.04 bpw (3), 5.3 bpw (3), 3.65 bpw (3), 425 bpw (3), 5.25 bpw (2), 6.125 bpw (2), 5.15 bpw (2), 5.8 bpw (2), 65 bpw (2), 3.35 bpw (2), 6.85 bpw (2), 4.15 bpw (2), 2.05 bpw (2), 5.75 bpw (2), 6.8 bpw (2), 4.48 bpw (2), 6.05 bpw (1), 5.125 bpw (1), 5.4 bpw (1), 5.53 bpw (1), 2.37 bpw (1), 2.68 bpw (1), 4.63 bpw (1), 2.67 bpw (1), 465 bpw (1), 445 bpw (1), 80 bpw (1), 4.9 bpw (1), 40 bpw (1), 267 bpw (1), 2.21 bpw (1), 3.9 bpw (1), 3.85 bpw (1), 6.95 bpw (1), 3.92 bpw (1), 4.35 bpw (1), 0.1 bpw (1), 5.9 bpw (1), 6.33 bpw (1), 5.32 bpw (1), 4.32 bpw (1), 3.17 bpw (1), 8.08 bpw (1), 0 bpw (1), 0.9 bpw (1), 4.47 bpw (1), 3.53 bpw (1), 2.86 bpw (1), 6.75 bpw (1), 8.5 bpw (1), 3.6 bpw (1), 0.5 bpw (1), 7.75 bpw (1), 2.15 bpw (1)
+
+</details>
+
+<details id="all-exl3-types"><summary>All 194 EXL3 types (repos using each)</summary>
+
+4 bpw (417), 6 bpw (207), 3 bpw (190), 8 bpw (147), 5 bpw (132), 4.5 bpw (100), 3.5 bpw (97), 2.5 bpw (58), 2 bpw (42), 2.9 bpw (37), 4.25 bpw (25), 6.5 bpw (22), 3.05 bpw (20), 2.75 bpw (18), 3.25 bpw (16), 2.25 bpw (15), 4.05 bpw (15), 2.8 bpw (12), 5.5 bpw (12), 2.1 bpw (10), 4.15 bpw (10), 3.08 bpw (9), 7 bpw (9), 3.4 bpw (8), 2.65 bpw (8), 3.42 bpw (8), 2.7 bpw (7), 3.1 bpw (7), 3.85 bpw (7), 5.05 bpw (6), 4.22 bpw (6), 3.2 bpw (6), 4.08 bpw (6), 2.05 bpw (6), 4.17 bpw (5), 3.65 bpw (5), 3.75 bpw (5), 3.3 bpw (5), 2.2 bpw (5), 3.18 bpw (5), 6.05 bpw (5), 3.07 bpw (4), 3.45 bpw (4), 2.4 bpw (4), 4.65 bpw (4), 1.8 bpw (4), 3.14 bpw (4), 4.09 bpw (4), 3.68 bpw (4), 3.55 bpw (4), 6.08 bpw (4), 3.03 bpw (4), 3.17 bpw (3), 3.6 bpw (3), 1.4 bpw (3), 1.5 bpw (3), 2.15 bpw (3), 2.08 bpw (3), 3.54 bpw (3), 3.7 bpw (3), 4.1 bpw (3), 3.51 bpw (3), 2.52 bpw (3), 2.875 bpw (3), 2.87 bpw (3), 1.66 bpw (3), 2.18 bpw (3), 2.68 bpw (3), 4.18 bpw (3), 2.59 bpw (3), 5.13 bpw (3), 2.33 bpw (2), 1.6 bpw (2), 1 bpw (2), 2.55 bpw (2), 2.3 bpw (2), 2.51 bpw (2), 3.35 bpw (2), 4.03 bpw (2), 1.7 bpw (2), 7.5 bpw (2), 4.3 bpw (2), 3.22 bpw (2), 3.04 bpw (2), 2.06 bpw (2), 4.45 bpw (2), 6.1 bpw (2), 2.49 bpw (2), 3.92 bpw (2), 35 bpw (2), 5.04 bpw (2), 3.48 bpw (2), 2.72 bpw (2), 4.04 bpw (2), 3.06 bpw (2), 4.49 bpw (2), 8.6 bpw (2), 5.08 bpw (2), 3.23 bpw (2), 2.375 bpw (2), 5.66 bpw (2), 3.41 bpw (2), 8.68 bpw (2), 4.14 bpw (2), 4.91 bpw (1), 2.35 bpw (1), 2.66 bpw (1), 2.73 bpw (1), 4.58 bpw (1), 1.75 bpw (1), 1.35 bpw (1), 3.63 bpw (1), 4.83 bpw (1), 4.2 bpw (1), 3.12 bpw (1), 1.2 bpw (1), 1.3 bpw (1), 1.45 bpw (1), 2.76 bpw (1), 4.02 bpw (1), 6.66 bpw (1), 6.38 bpw (1), 4.75 bpw (1), 4.06 bpw (1), 3.57 bpw (1), 3.53 bpw (1), 2.36 bpw (1), 2.64 bpw (1), 2.93 bpw (1), 3.11 bpw (1), 3.29 bpw (1), 4.61 bpw (1), 3.36 bpw (1), 3.15 bpw (1), 7.9 bpw (1), 4.28 bpw (1), 3.82 bpw (1), 5.22 bpw (1), 2.04 bpw (1), 3.8 bpw (1), 3.125 bpw (1), 2.54 bpw (1), 2.32 bpw (1), 3.87 bpw (1), 2.53 bpw (1), 3.38 bpw (1), 2.6 bpw (1), 1.14514 bpw (1), 2.86 bpw (1), 2.67 bpw (1), 3.74 bpw (1), 4.9 bpw (1), 4.77 bpw (1), 1.62 bpw (1), 1.61 bpw (1), 2.58 bpw (1), 1.13 bpw (1), 4.26 bpw (1), 5.65 bpw (1), 3.88 bpw (1), 1.55 bpw (1), 1.51 bpw (1), 2.81 bpw (1), 3.84 bpw (1), 2.71 bpw (1), 1.38 bpw (1), 2.85 bpw (1), 5.25 bpw (1), 4.875 bpw (1), 4.23 bpw (1), 3.33 bpw (1), 6.2 bpw (1), 3.56 bpw (1), 4.48 bpw (1), 3.67 bpw (1), 4.07 bpw (1), 4.55 bpw (1), 2.82 bpw (1), 5.89 bpw (1), 2.46 bpw (1), 2.17 bpw (1), 4.36 bpw (1), 2.44 bpw (1), 4.139 bpw (1), 5.137 bpw (1), 6.136 bpw (1), 6.84 bpw (1), 7.76 bpw (1), 3.21 bpw (1), 4.34 bpw (1), 3.79 bpw (1), 2.56 bpw (1), 6.17 bpw (1), 2.79 bpw (1)
+
+</details>
+
+
 ### Uploaders
 
 Uploader = the Hugging Face account in front of the slash. Top 3 ranked by downloads in the last 30 days; in brackets: number of repos, downloads.
@@ -87,10 +139,10 @@ Uploader = the Hugging Face account in front of the slash. Top 3 ranked by downl
 - **"Made by"** is who designed the format or method, not who uploads it. The engine lists come from the pages in [`formats/`](formats/) and are not complete.
 - **BF16** has no count: almost every original model is BF16.
 
-To refresh (≈2 minutes, no token needed):
+To refresh (≈5 minutes, no token needed):
 
 ```bash
-python3 scripts/hf_stats.py > data/hf-stats-$(date +%F).json && python3 scripts/make_stats_md.py
+python3 scripts/hf_stats.py > data/hf-stats-$(date +%F).json && python3 scripts/hf_quant_types.py > data/hf-quant-types-$(date +%F).json && python3 scripts/make_stats_md.py
 ```
 
 <!-- stats:end -->
