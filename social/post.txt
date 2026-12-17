@@ -1,0 +1,8 @@
+Which LLM quant formats do people actually download?
+
+I counted 18 formats on Hugging Face (last 30 days):
+• GGUF: 738 M, ~13× MLX
+• NVFP4, FP8, GSQ-RCO: ~33 M each
+• New formats: few repos, 50–70 k downloads per repo
+
+Tables: github.com/olekslev/quantformats
