@@ -7,7 +7,7 @@
 | Bits per weight | ~4.25 (4 bits + one 8-bit scale per 32 weights) |
 | Quality | Usually a bit below NVFP4 (coarser scales) |
 | Hardware | Native on Blackwell and newer AMD GPUs; emulated elsewhere |
-| Tools | llm-compressor, vLLM, ModelOpt, many others |
+| Tools | llm-compressor, vLLM, ModelOpt, TensorFold, many others |
 
 **How it works:** Same E2M1 values as NVFP4, but blocks of 32 and the block scale is only a power of two (E8M0). Simpler, slightly less precise.
 

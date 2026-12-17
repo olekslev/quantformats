@@ -7,7 +7,7 @@
 | Bits per weight | 2, 3, 4, 5, 6, 8 (+ scale and bias per group: 4-bit at group 64 ≈ 4.5 bpw); newer MLX also has MXFP4 / NVFP4 / MXFP8 modes |
 | Quality | Plain rounding (like GGUF's simple types); 4-bit is the usual choice, 8-bit is near-lossless |
 | Hardware | Apple silicon only (Metal / unified memory) |
-| Tools | `mlx-lm` (`mlx_lm.convert -q`), LM Studio, Ollama's MLX backend |
+| Tools | `mlx-lm` (`mlx_lm.convert -q`), LM Studio, Ollama's MLX backend, TensorFold |
 
 **How it works:**
 - Each row of a weight matrix is cut into groups (default 64 values).

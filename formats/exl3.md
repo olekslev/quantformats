@@ -7,7 +7,7 @@
 | Bits per weight | ~1 to 8, freely chosen |
 | Quality | Among the best below 4 bit |
 | Hardware | NVIDIA GPUs (ExLlamaV3, TabbyAPI) |
-| Tools | ExLlamaV3, TabbyAPI |
+| Tools | ExLlamaV3, TabbyAPI, TensorFold |
 
 **How it works:** Weights are rotated with Hadamard transforms (spreads out outliers), then stored as a *trellis code*: a bit stream where each small window of bits decodes to a few weight values. The encoder searches for the bit stream that best fits the real weights (Viterbi search).
 

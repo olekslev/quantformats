@@ -36,10 +36,10 @@ Model repos and downloads on Hugging Face, counted on 2026-12-17 with [`scripts/
 | Format | Made by | Engines that run it | Model repos | Downloads (30 days) | Downloads (all time) |
 |---|---|---|---:|---:|---:|
 | [GGUF](formats/gguf.md) | ggml / llama.cpp project | llama.cpp, Ollama, LM Studio, KoboldCpp, many apps | 236,446 | 738.3 M | 3.9 B |
-| [MLX](formats/mlx.md) | Apple | mlx-lm, LM Studio, Ollama (MLX backend) | 33,354 | 56.9 M | 541.2 M |
+| [MLX](formats/mlx.md) | Apple | mlx-lm, LM Studio, Ollama (MLX backend), TensorFold | 33,354 | 56.9 M | 541.2 M |
 | [GSQ-RCO](formats/gsq-rco.md) | IST Austria DASLab | llama.cpp and all GGUF engines | 505 | 34.8 M | 74.8 M |
-| [NVFP4](formats/nvfp4.md) | NVIDIA | TensorRT-LLM, vLLM, SGLang, Tortoise | 5,945 | 34.2 M | 341.7 M |
-| [FP8](formats/fp8.md) | NVIDIA / Arm / Intel (OCP standard) | vLLM, SGLang, TensorRT-LLM | 6,877 | 32.3 M | 517.5 M |
+| [NVFP4](formats/nvfp4.md) | NVIDIA | TensorRT-LLM, vLLM, SGLang, TensorFold | 5,945 | 34.2 M | 341.7 M |
+| [FP8](formats/fp8.md) | NVIDIA / Arm / Intel (OCP standard) | vLLM, SGLang, TensorRT-LLM, TensorFold | 6,877 | 32.3 M | 517.5 M |
 | [compressed-tensors](formats/compressed-tensors.md) | Neural Magic / Red Hat (llm-compressor) | vLLM, SGLang, Transformers | 12,203 | 26.5 M | 455.7 M |
 | [Basalt / STQ](formats/basalt-stq.md) | jesdga (Basalt) | Basalt | 377 | 21.8 M | 25.5 M |
 | [AWQ](formats/awq.md) | MIT Han Lab | vLLM, SGLang, Transformers, TensorRT-LLM | 8,612 | 15.3 M | 405.8 M |
@@ -47,9 +47,9 @@ Model repos and downloads on Hugging Face, counted on 2026-12-17 with [`scripts/
 | [Strata](formats/strata.md) | Niko1221 (Strata app) | Strata | 291 | 8.5 M | 12.3 M |
 | [GPTQ](formats/gptq.md) | research paper (IST Austria); GPTQModel | vLLM, SGLang, Transformers, ExLlama | 9,392 | 6.0 M | 153.4 M |
 | [bitsandbytes (NF4/8-bit)](formats/bnb-nf4.md) | Tim Dettmers / bitsandbytes | Transformers, PEFT, Unsloth | 43,280 | 3.8 M | 158.4 M |
-| [EXLR8](formats/exlr8.md) | Kindling AI | gr8 (DGX Spark) | 48 | 2.6 M | 4.8 M |
-| [MXFP4](formats/mxfp4.md) | Open Compute Project (AMD, Arm, Intel, Meta, Microsoft, NVIDIA, Qualcomm) | vLLM, SGLang, llama.cpp, MLX | 2,060 | 1.3 M | 18.4 M |
-| [EXL3](formats/exl3.md) | turboderp (ExLlamaV3) | ExLlamaV3, TabbyAPI | 3,150 | 403.5 k | 1.4 M |
+| [EXLR8](formats/exlr8.md) | Kindling AI | gr8 (DGX Spark), TensorFold | 48 | 2.6 M | 4.8 M |
+| [MXFP4](formats/mxfp4.md) | Open Compute Project (AMD, Arm, Intel, Meta, Microsoft, NVIDIA, Qualcomm) | vLLM, SGLang, llama.cpp, MLX, TensorFold | 2,060 | 1.3 M | 18.4 M |
+| [EXL3](formats/exl3.md) | turboderp (ExLlamaV3) | ExLlamaV3, TabbyAPI, TensorFold | 3,150 | 403.5 k | 1.4 M |
 | [INT8 W8A8](formats/int8-w8a8.md) | SmoothQuant (MIT); llm-compressor | vLLM, TensorRT-LLM | 1,421 | 131.0 k | 16.4 M |
 | EXL2 | turboderp (ExLlamaV2) | ExLlamaV2, TabbyAPI | 9,119 | 111.0 k | 1.6 M |
 | [FITQ](formats/fitq.md) | Morrowmake | TensorFold | 118 | 36.2 k | 36.3 k |
