@@ -25,6 +25,8 @@ One short page per format: what it is, how many bits, where it runs, what it is 
 | MLX | 2–8 (4-bit ≈ 4.5) | integer, groups of 64 | Apple silicon only | [mlx](formats/mlx.md) |
 | compressed-tensors | any | checkpoint layout (llm-compressor) | vLLM | [compressed-tensors](formats/compressed-tensors.md) |
 
+How many models and downloads each format has on Hugging Face: [STATS.md](STATS.md).
+
 ## Three ideas to remember
 
 1. **Scalar vs. trellis/codebook.** Scalar formats (FP8, INT8, NVFP4, MXFP4, GPTQ, AWQ, most GGUF) round each weight on its own: simple and fast. Trellis/codebook formats (EXL3, EXLR8, FITQ, STQ, GGUF I-quants) encode groups of weights together: better quality below 4 bits, more work to decode.
