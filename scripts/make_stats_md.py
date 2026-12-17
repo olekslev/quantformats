@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Build STATS.md from the newest data/hf-stats-*.json."""
-import glob, json
+"""Write the statistics tables into README.md (between the stats markers) from the newest
+data/hf-stats-*.json, and sort the README overview table by downloads."""
+import glob, json, re
 
 # format -> (who made the format, engines that run it); from the pages in formats/
 INFO = {
@@ -48,47 +49,42 @@ def combined_table(prefix=""):
         t.append(f"| {name} | {a} | {e} | {v['repos']:,} | {short(v['downloads_30d'])} | {short(v['downloads_all_time'])} |")
     return t
 
-L = [f"# Hugging Face statistics per format\n",
-     f"Counted on {d['date']} with [`scripts/hf_stats.py`](scripts/hf_stats.py); this page and the table in "
-     f"[README.md](README.md) are built by [`scripts/make_stats_md.py`](scripts/make_stats_md.py) "
-     f"(raw data: [`{f}`]({f})).\n",
-     "## Downloads, makers and engines\n", "Sorted by downloads in the last 30 days.\n"]
-L += combined_table()
-L += ["\n## Uploaders\n", "| Format | Uploaders | Most downloaded repo |", "|---|---:|---|"]
-for k, v in rows:
-    L.append(f"| {k} | {v['authors_total']:,} | {v['top'][0] if v['top'] else ''} |")
+dl = {PAGES[k]: v["downloads_30d"] for k, v in rows if k in PAGES}
 
-L += ["\n## Top uploaders per format\n",
-      "Uploader = the Hugging Face account in front of the slash. Ranked by downloads in the last 30 days; "
-      "in brackets: number of repos, downloads.\n",
-      "| Format | 1st | 2nd | 3rd |", "|---|---|---|---|"]
+B = [f"Model repos and downloads on Hugging Face, counted on {d['date']} with "
+     f"[`scripts/hf_stats.py`](scripts/hf_stats.py) (raw data: [`{f}`]({f})). "
+     "Sorted by downloads in the last 30 days.", ""]
+B += combined_table()
+B += ["", "### Uploaders", "",
+      "Uploader = the Hugging Face account in front of the slash. Top 3 ranked by downloads in the last 30 days; "
+      "in brackets: number of repos, downloads.", "",
+      "| Format | Uploaders | 1st | 2nd | 3rd | Most downloaded repo |", "|---|---:|---|---|---|---|"]
 for k, v in rows:
     c = [f"{x['author']} ({x['repos']:,}, {short(x['downloads_30d'])})" for x in v["top_creators"][:3]]
-    L.append(f"| {k} | " + " | ".join(c + [""] * (3 - len(c))) + " |")
+    B.append(f"| {k} | {v['authors_total']:,} | " + " | ".join(c + [""] * (3 - len(c)))
+             + f" | {v['top'][0] if v['top'] else ''} |")
+B += ["", "### How to read the numbers", "",
+"- **Downloads ≠ users.** Hugging Face counts download requests for a repo (one per `config.json`/weights fetch). Repeated downloads, CI and mirrors all count.",
+"- **The rows overlap.** GSQ-RCO, Ternary and many NVFP4/MXFP4 repos are also GGUF files; NVFP4 and FP8 repos are often stored as compressed-tensors. Don't add the rows up.",
+"- **Two ways of counting.** GGUF, MLX, GPTQ, AWQ, bitsandbytes, compressed-tensors and Strata use the Hugging Face library/tag filter. All others search the repo *name* (e.g. `exl3`, `nvfp4`), so they miss repos that don't name the format and may include a few unrelated repos (e.g. `basalt`, `ternary`, `gsq`).",
+"- **\"Made by\"** is who designed the format or method, not who uploads it. The engine lists come from the pages in [`formats/`](formats/) and are not complete.",
+"- **BF16** has no count: almost every original model is BF16.",
+"", "To refresh (≈2 minutes, no token needed):", "", "```bash",
+"python3 scripts/hf_stats.py > data/hf-stats-$(date +%F).json && python3 scripts/make_stats_md.py",
+"```"]
 
-L.append("""
-## How to read this
-
-- **Downloads ≠ users.** Hugging Face counts download requests for a repo (one per `config.json`/weights fetch). Repeated downloads, CI and mirrors all count.
-- **The rows overlap.** GSQ-RCO, Ternary and many NVFP4/MXFP4 repos are also GGUF files; NVFP4 and FP8 repos are often stored as compressed-tensors. Don't add the rows up.
-- **Two ways of counting.** GGUF, MLX, GPTQ, AWQ, bitsandbytes, compressed-tensors and Strata use the Hugging Face library/tag filter. All others search the repo *name* (e.g. `exl3`, `nvfp4`), so they miss repos that don't name the format and may include a few unrelated repos (e.g. `basalt`, `ternary`, `gsq`).
-- **"Format made by"** is who designed the format or method, not who uploads it. The engine lists come from the pages in [`formats/`](formats/) and are not complete.
-- **BF16** is left out: almost every original model is BF16, so there is no meaningful count.
-
-To refresh (≈2 minutes, no token needed):
-
-```bash
-python3 scripts/hf_stats.py > data/hf-stats-$(date +%F).json && python3 scripts/make_stats_md.py
-```
-""")
-open("STATS.md", "w").write("\n".join(L))
-
-# README: replace the block between the markers with the same table
 BEGIN, END = "<!-- stats:begin -->", "<!-- stats:end -->"
 r = open("README.md").read()
-block = "\n".join([BEGIN, "",
-    f"Model repos and downloads on Hugging Face, counted on {d['date']}. Sorted by downloads in the last 30 days. "
-    "Rows overlap and downloads are not users; details, uploaders and caveats in [STATS.md](STATS.md).", ""]
-    + combined_table() + ["", END])
-r = r[:r.index(BEGIN)] + block + r[r.index(END) + len(END):]
-open("README.md", "w").write(r)
+r = r[:r.index(BEGIN)] + "\n".join([BEGIN, ""] + B + ["", END]) + r[r.index(END) + len(END):]
+
+# sort the overview table (rows linking to formats/<page>.md) by downloads; rows without data go last
+lines = r.split("\n")
+i = next(n for n, x in enumerate(lines) if x.startswith("| Format | Bits"))
+j = i + 2
+while j < len(lines) and lines[j].startswith("|"):
+    j += 1
+def key(row):
+    m = re.search(r"\(formats/([\w-]+)\.md\)", row)
+    return -dl.get(m.group(1), -1) if m else 1
+lines[i + 2:j] = sorted(lines[i + 2:j], key=key)
+open("README.md", "w").write("\n".join(lines))
